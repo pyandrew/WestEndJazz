@@ -36,7 +36,7 @@ Then:
 
 1. Save a copy of everything in the current `jazz` folder.
 2. Upload only `php-check.php` to that folder, open https://xpand.net/jazz/php-check.php, then delete it from the host. "Yes, this will work" means the admin panel can be used. If the page says No, shows code or downloads a file, the host doesn't run PHP.
-3. Upload the site to a temporary test folder, `jazz/new`, so the current site stays up. Include the `private` folder. Leave out `.git`, `.claude`, `.gitignore`, `README.md`, `php-check.php` and `logo-ideas`.
+3. Upload the site to a temporary test folder, `jazz/new`, so the current site stays up. Include the `private` folder. Leave out `.git`, `.claude`, `.gitignore`, `README.md`, `php-check.php` and `logos`.
 4. If the host runs PHP, set up the admin panel (below). Then publish a small change with a photo to check that it works.
 5. Remove the `noindex` line from `index.html` so search engines can find the site. Leave the one in `admin.html`.
 6. Move everything from `jazz/new` into `jazz`, replacing the old main page, and delete `jazz/new`. Leave the old pictures and other pages where they are, in case other sites link to them.
@@ -81,4 +81,4 @@ The host needs PHP 7.3 or newer and https. Publishing has been tested on PHP 8.5
 - `api.php`, `private/`: sign-in, publishing, password and backups
 - `php-check.php`: tests whether a web host runs PHP
 - `images/`: stills from West End Jazz's YouTube videos, the gala picture from the old site, the new logo and tab icon, and the YourTV and Cogeco logos from yourtv.tv
-- `logo-ideas/`: the logo sketches we compared. Not used by the site and safe to delete
+- `logos/`: the logo pack, in several layouts, colours and sizes. See `logos/README.md`. Not used by the site itself
