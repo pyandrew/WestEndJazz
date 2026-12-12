@@ -5,7 +5,7 @@ html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{margin:0;background:var(--white);color:var(--ink);font:400 18px/1.55 var(--f);overflow-x:clip}
 img{max-width:100%;display:block}
 h1,h2,h3{font-stretch:75%;font-weight:850;line-height:1.02;margin:0;text-wrap:balance}
-h1{font-size:clamp(46px,6.2vw,92px)}h2{font-size:clamp(38px,4.6vw,64px)}h3{font-size:28px;line-height:1.1}
+h1{font-size:clamp(46px,5.95vw,92px)}h2{font-size:clamp(38px,4.6vw,64px)}h3{font-size:28px;line-height:1.1}
 p{margin:0 0 14px;max-width:66ch}
 a{color:inherit;text-underline-offset:.18em}
 :focus-visible{outline:4px solid #1769c9;outline-offset:3px}

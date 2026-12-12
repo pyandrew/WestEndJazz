@@ -6,7 +6,7 @@
   let mode = '', ready = true;
   const uid = () => 'x' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
   const today = WEJ.today(), thisYear = +today.slice(0, 4);
-  const TABS = { events: 'Shows', videos: 'Videos', photos: 'Photos', broadcasts: 'Radio and TV', contact: 'Contact details', publish: 'Publish' };
+  const TABS = { events: 'Shows', videos: 'Videos', photos: 'Photos', broadcasts: 'Radio and TV', contact: 'Contact Details', publish: 'Publish' };
   const opts = (o, v) => Object.entries(o).map(([k, t]) => `<option value="${esc(k)}"${k === String(v ?? '') ? ' selected' : ''}>${esc(t)}</option>`).join('');
   const field = (name, label, control, w = '', help = '') => `<label class="f ${w}" data-f="${name}"><span>${label}</span>${control}${help ? `<small>${help}</small>` : ''}</label>`;
   const input = (name, v, type = 'text', more = '') => `<input name="${name}" type="${type}" value="${esc(v ?? '')}" ${more}>`;
@@ -26,7 +26,7 @@
   }
   const pass = (name, label, auto) => field(name, label, input(name, '', 'password', `autocomplete="${auto}"`));
   const gates = {
-    setup: () => `<div class="head"><h2>Choose your password</h2></div>${ready ? `<form class="plain gate" data-gate="setup" novalidate>${field('code', 'Setup code', input('code', '', 'text', 'autocomplete="off"'), '', 'The code in the setup-code.php file on the web host.')}${pass('password', 'New password', 'new-password')}${pass('again', 'New password again', 'new-password')}<p class="f">Use at least 12 characters. Three or four words together work well.</p><div class="f"><button class="btn">Save password</button></div></form>`
+    setup: () => `<div class="head"><h2>Choose Your Password</h2></div>${ready ? `<form class="plain gate" data-gate="setup" novalidate>${field('code', 'Setup code', input('code', '', 'text', 'autocomplete="off"'), '', 'The code in the setup-code.php file on the web host.')}${pass('password', 'New password', 'new-password')}${pass('again', 'New password again', 'new-password')}<p class="f">Use at least 12 characters. Three or four words together work well.</p><div class="f"><button class="btn">Save Password</button></div></form>`
       : '<p>This website needs a setup code first. The README explains how to add one on the web host. Then reload this page.</p>'}`,
     login: () => `<div class="head"><h2>Sign in</h2></div><form class="plain gate" data-gate="login" novalidate>${pass('password', 'Password', 'current-password')}<div class="f"><button class="btn">Sign in</button></div></form>${dirty ? '<p>Your unpublished changes are safe on this computer.</p>' : ''}`
   };
@@ -48,7 +48,7 @@
     if (r.status !== 409) return toast(r.error);
     // Fetch their version, so throwing away these changes shows it.
     try { window.SITE_DATA = WEJ.fromFile(await (await fetch('data/site-data.js?' + Date.now())).text()); } catch { /* keep what we have */ }
-    openForm('The website has changed', '<p class="f">Someone published from another computer after you started. If you publish now, your version replaces theirs. To keep theirs, cancel, then choose Throw away my changes.</p>', () => { publish(true); }, 'Publish my version');
+    openForm('The Website Has Changed', '<p class="f">Someone published from another computer after you started. If you publish now, your version replaces theirs. To keep theirs, cancel, then choose Throw Away My Changes.</p>', () => { publish(true); }, 'Publish My Version');
   }
 
   // Makes a change, saves it in this browser, and offers Undo.
@@ -64,36 +64,36 @@
   const lists = {
     events() {
       const next = thisYear + 1, years = [...new Set([String(next), ...data.events.map(e => (e.date || '').slice(0, 4))])].filter(Boolean).sort().reverse();
-      return `<div class="head"><h2>Shows</h2><button class="btn" data-do="add">Add a show</button></div>
-        ${data.events.some(e => e.sample) ? '<p>Shows marked “Sample” are examples. Edit one to make it real, or <button class="btn line" data-do="samples">Remove all samples</button></p>' : ''}
+      return `<div class="head"><h2>Shows</h2><button class="btn" data-do="add">Add a Show</button></div>
+        ${data.events.some(e => e.sample) ? '<p>Shows marked “Sample” are examples. Edit one to make it real, or <button class="btn line" data-do="samples">Remove All Samples</button></p>' : ''}
         ${years.map(y => `<h3 class="y">${y}</h3>` + (data.events.filter(e => (e.date || '').startsWith(y)).sort((a, b) => a.date.localeCompare(b.date)).map(e => `<div class="item">${image(e.image) ? `<img src="${esc(image(e.image))}" alt="">` : '<i></i>'}
           <div><b>${esc(e.title)}</b>${esc(date(e.date))}${e.venue ? `<br>${esc(e.venue)}` : ''}<br>${esc(e.date < today ? 'Past show' : WEJ.STATUS[e.status] || '')}${e.sample ? '<br><span class="tag">Sample</span>' : ''}</div>
-          <div class="acts"><button class="btn line" data-do="edit" data-id="${esc(e.id)}">Edit</button><button class="btn line" data-do="copy" data-id="${esc(e.id)}">Copy to new date</button><button class="btn line" data-do="del" data-id="${esc(e.id)}">Delete</button></div></div>`).join('') || '<p>No shows yet.</p>')).join('')}`;
+          <div class="acts"><button class="btn line" data-do="edit" data-id="${esc(e.id)}">Edit</button><button class="btn line" data-do="copy" data-id="${esc(e.id)}">Copy to New Date</button><button class="btn line" data-do="del" data-id="${esc(e.id)}">Delete</button></div></div>`).join('') || '<p>No shows yet.</p>')).join('')}`;
     },
-    videos: () => `<div class="head"><h2>Videos</h2><button class="btn" data-do="add">Add a video</button></div><p>Upload to YouTube as usual, then add the link here. Videos appear on the website in this order.</p>
+    videos: () => `<div class="head"><h2>Videos</h2><button class="btn" data-do="add">Add a Video</button></div><p>Upload to YouTube as usual, then add the link here. Videos appear on the website in this order.</p>
       ${data.videos.map((v, i) => `<div class="item"><img src="${esc(WEJ.thumb(v.id))}" alt="" loading="lazy"><div><b>${esc(v.title)}</b>${esc(v.category)}${v.id === data.featuredVideo ? '<br><span class="tag">Main video</span>' : ''}</div>
-        <div class="acts"><button class="btn line" data-do="up" data-id="${esc(v.id)}"${i ? '' : ' disabled'}>Move up</button><button class="btn line" data-do="edit" data-id="${esc(v.id)}">Edit</button><button class="btn line" data-do="del" data-id="${esc(v.id)}">Delete</button></div></div>`).join('')}`,
-    photos: () => `<div class="head"><h2>Photos</h2><button class="btn" data-do="add">Add a photo</button></div><p>Add a photo from your computer, or paste the link to an Instagram post. The first photo is shown largest.</p>
+        <div class="acts"><button class="btn line" data-do="up" data-id="${esc(v.id)}"${i ? '' : ' disabled'}>Move Up</button><button class="btn line" data-do="edit" data-id="${esc(v.id)}">Edit</button><button class="btn line" data-do="del" data-id="${esc(v.id)}">Delete</button></div></div>`).join('')}`,
+    photos: () => `<div class="head"><h2>Photos</h2><button class="btn" data-do="add">Add a Photo</button></div><p>Add a photo from your computer, or paste the link to an Instagram post. The first photo is shown largest.</p>
       ${data.photos.map((p, i) => `<div class="item">${image(p.image) ? `<img src="${esc(image(p.image))}" alt="">` : '<i></i>'}<div><b>${esc(p.caption || 'No caption')}</b>${WEJ.instagram(p.post) ? 'Instagram post' : ''}</div>
-        <div class="acts"><button class="btn line" data-do="up" data-id="${esc(p.id)}"${i ? '' : ' disabled'}>Move up</button><button class="btn line" data-do="edit" data-id="${esc(p.id)}">Edit</button><button class="btn line" data-do="del" data-id="${esc(p.id)}">Delete</button></div></div>`).join('')}`,
-    broadcasts: () => `<div class="head"><h2>Radio and TV</h2><button class="btn" data-do="add">Add a broadcast</button></div><p>Add a weekly time slot, or a single date for a special program. Single dates disappear from the website once they have passed.</p>
+        <div class="acts"><button class="btn line" data-do="up" data-id="${esc(p.id)}"${i ? '' : ' disabled'}>Move Up</button><button class="btn line" data-do="edit" data-id="${esc(p.id)}">Edit</button><button class="btn line" data-do="del" data-id="${esc(p.id)}">Delete</button></div></div>`).join('')}`,
+    broadcasts: () => `<div class="head"><h2>Radio and TV</h2><button class="btn" data-do="add">Add a Broadcast</button></div><p>Add a weekly time slot, or a single date for a special program. Single dates disappear from the website once they have passed.</p>
       ${data.broadcasts.map(b => `<div class="item"><i></i><div><b>${esc(WEJ.airtime(b))}</b>${b.kind === 'tv' ? 'TV' : 'Radio'}: ${esc(b.station)}<br>${esc(b.title)}</div><div class="acts"><button class="btn line" data-do="edit" data-id="${esc(b.id)}">Edit</button><button class="btn line" data-do="del" data-id="${esc(b.id)}">Delete</button></div></div>`.replace('<i></i>', `<b>${b.kind === 'tv' ? 'TV' : 'Radio'}</b>`)).join('')}`,
     contact() {
       const c = data.contact;
-      return `<div class="head"><h2>Contact details</h2></div><form class="plain" id="contact" novalidate>${field('phone', 'Phone', input('phone', c.phone, 'tel'), 'w3')}${field('email', 'Email', input('email', c.email, 'email'), 'w3')}
+      return `<div class="head"><h2>Contact Details</h2></div><form class="plain" id="contact" novalidate>${field('phone', 'Phone', input('phone', c.phone, 'tel'), 'w3')}${field('email', 'Email', input('email', c.email, 'email'), 'w3')}
         ${field('venue', 'Usual venue', input('venue', c.venue), '', 'These three are filled in when you add a new show. Changing them here doesn’t change shows you’ve already added.')}${field('address', 'Usual venue address', input('address', c.address))}${field('parking', 'Usual venue parking', input('parking', c.parking))}${field('policy', 'Ticket policy', area('policy', c.policy))}
-        ${field('instagram', 'Instagram page link', input('instagram', c.instagram, 'url'))}${field('youtubeChannel', 'YouTube channel link', input('youtubeChannel', c.youtubeChannel, 'url'))}${field('youtubePlaylist', 'YouTube playlist for “Newest uploads”', input('youtubePlaylist', c.youtubePlaylist), '', 'This plays your newest uploads automatically. To show jazz only, make a jazz playlist on YouTube and paste its link here.')}
-        <div class="f"><button class="btn">Save contact details</button></div></form>`;
+        ${field('instagram', 'Instagram page link', input('instagram', c.instagram, 'url'))}${field('youtubeChannel', 'YouTube channel link', input('youtubeChannel', c.youtubeChannel, 'url'))}${field('youtubePlaylist', 'YouTube playlist for “Newest Uploads”', input('youtubePlaylist', c.youtubePlaylist), '', 'This plays your newest uploads automatically. To show jazz only, make a jazz playlist on YouTube and paste its link here.')}
+        <div class="f"><button class="btn">Save Contact Details</button></div></form>`;
     },
     publish: () => `<div class="head"><h2>Publish</h2></div>${dirty ? '' : '<p>You have no unpublished changes.</p>'}
-      ${mode === 'in' ? `<ol class="steps"><li>Look over your changes. Only you can see them.<br><a class="btn line" href="index.html">See the website</a></li>
-      <li>Put them on the website for everyone.<br><button class="btn" data-do="publish"${dirty ? '' : ' disabled'}>Publish now</button></li></ol>` : `
-      <ol class="steps"><li>Look over your changes. Only you can see them.<br><a class="btn line" href="index.html">See the website</a></li>
+      ${mode === 'in' ? `<ol class="steps"><li>Look over your changes. Only you can see them.<br><a class="btn line" href="index.html">See the Website</a></li>
+      <li>Put them on the website for everyone.<br><button class="btn" data-do="publish"${dirty ? '' : ' disabled'}>Publish Now</button></li></ol>` : `
+      <ol class="steps"><li>Look over your changes. Only you can see them.<br><a class="btn line" href="index.html">See the Website</a></li>
       <li>Save the website file to your computer.<br><button class="btn" data-do="download">Save site-data.js</button></li>
       <li>Upload that file into the website’s <b>data</b> folder, replacing the old one. Use the same program you use to update the site today.</li></ol>`}
-      <h3 class="y">Other tools</h3><p>Continue from a file saved on another computer, or throw away changes you haven’t published.</p>
-      <p class="chips"><label class="btn line">Open a saved file<input type="file" id="open" accept=".js,.php" hidden></label><button class="btn line" data-do="discard"${dirty ? '' : ' disabled'} style="min-height:50px">Throw away my changes</button></p>
-      ${mode === 'in' ? `<h3 class="y">Your account</h3><p class="chips"><button class="btn line" data-do="password">Change password</button><button class="btn line" data-do="logout">Sign out</button></p>` : ''}`
+      <h3 class="y">Other Tools</h3><p>Continue from a file saved on another computer, or throw away changes you haven’t published.</p>
+      <p class="chips"><label class="btn line">Open a Saved File<input type="file" id="open" accept=".js,.php" hidden></label><button class="btn line" data-do="discard"${dirty ? '' : ' disabled'} style="min-height:50px">Throw Away My Changes</button></p>
+      ${mode === 'in' ? `<h3 class="y">Your Account</h3><p class="chips"><button class="btn line" data-do="password">Change Password</button><button class="btn line" data-do="logout">Sign Out</button></p>` : ''}`
   };
 
   function draw() {
@@ -135,13 +135,13 @@
     events(e, isNew) {
       let photo = e.image || '';
       const prices = (e.prices || []).map(p => `${p.label}: ${p.price}`).join('\n');
-      openForm(isNew ? 'Add a show' : 'Edit show',
+      openForm(isNew ? 'Add a Show' : 'Edit Show',
         field('title', 'Name of the show', input('title', e.title)) + field('date', 'Date', input('date', e.date, 'date'), 'w3') + field('status', 'Tickets', `<select name="status">${opts(WEJ.STATUS, e.status)}</select>`, 'w3')
         + field('doors', 'Doors open', input('doors', e.doors, 'time'), 'w2') + field('dinner', 'Dinner', input('dinner', e.dinner, 'time'), 'w2') + field('show', 'Show starts', input('show', e.show, 'time'), 'w2')
         + field('venue', 'Venue', input('venue', e.venue, 'text', 'list="venues"') + `<datalist id="venues">${[...places().keys()].map(p => `<option value="${esc(p)}">`).join('')}</datalist>`, '', 'Pick a venue you’ve used before and the address and parking fill in for you.')
-        + field('address', 'Venue address', input('address', e.address), '', 'Used for the Get directions button.') + field('parking', 'Parking', input('parking', e.parking), '', 'For example: Free on-site parking.')
+        + field('address', 'Venue address', input('address', e.address), '', 'Used for the Get Directions button.') + field('parking', 'Parking', input('parking', e.parking), '', 'For example: Free on-site parking.')
         + field('performers', 'Performers', input('performers', e.performers)) + field('description', 'About the show', area('description', e.description))
-        + field('ticketUrl', 'Ticket link', input('ticketUrl', e.ticketUrl, 'url', 'placeholder="https://form.jotform.com/…"'), '', 'Paste your JotForm link. Leave it empty to show “Call to reserve”.')
+        + field('ticketUrl', 'Ticket link', input('ticketUrl', e.ticketUrl, 'url', 'placeholder="https://form.jotform.com/…"'), '', 'Paste your JotForm link. Leave it empty to show “Call to Reserve”.')
         + field('prices', 'Prices', area('prices', prices), '', 'One per line, like this: Dinner and show: $80') + field('menu', 'Dinner menu', area('menu', e.menu))
         + field('photo', 'Photo', '<input name="photo" type="file" accept="image/*">', 'prev') + '<div class="f" id="photo"></div>',
         async v => {
@@ -154,7 +154,7 @@
           const { photo: _, ...rest } = v;
           return !commit(isNew ? 'Show added.' : 'Show saved.', () => put('events', { ...e, ...rest, title: v.title.trim(), ticketUrl: link(v.ticketUrl), prices: list, image: photo, sample: false }));
         });
-      const pic = () => { $('photo').innerHTML = image(photo) ? `<img src="${esc(image(photo))}" alt="Photo for this show" style="width:220px;margin-bottom:10px"><button class="btn line" type="button">Remove photo</button>` : ''; const b = $('photo').querySelector('button'); if (b) b.onclick = () => { photo = ''; $('form').elements.photo.value = ''; pic(); }; };
+      const pic = () => { $('photo').innerHTML = image(photo) ? `<img src="${esc(image(photo))}" alt="Photo for this show" style="width:220px;margin-bottom:10px"><button class="btn line" type="button">Remove Photo</button>` : ''; const b = $('photo').querySelector('button'); if (b) b.onclick = () => { photo = ''; $('form').elements.photo.value = ''; pic(); }; };
       pic();
       $('form').elements.venue.onchange = x => { const p = places().get(x.target.value.trim()), f = $('form').elements;
         // Fill in a known venue; for a new one, clear details left over from another venue but keep anything typed by hand.
@@ -163,7 +163,7 @@
     },
     photos(p, isNew) {
       let photo = p.image || '';
-      openForm(isNew ? 'Add a photo' : 'Edit photo',
+      openForm(isNew ? 'Add a Photo' : 'Edit Photo',
         field('file', 'Photo from your computer', '<input name="file" type="file" accept="image/*">') + '<div class="f" id="photo"></div>'
         + field('post', 'Or an Instagram post link', input('post', p.post, 'text', 'placeholder="https://www.instagram.com/p/…"'), '', 'On Instagram, open the post, choose Share, then Copy link.') + field('caption', 'Caption', input('caption', p.caption)),
         v => {
@@ -181,7 +181,7 @@
     },
     videos(v, isNew) {
       const cats = [...new Set(data.videos.map(x => x.category).filter(Boolean))];
-      openForm(isNew ? 'Add a video' : 'Edit video',
+      openForm(isNew ? 'Add a Video' : 'Edit Video',
         field('url', 'YouTube link', input('url', v.id ? `https://youtu.be/${v.id}${v.start ? '?t=' + v.start : ''}` : '', 'text', 'placeholder="https://youtu.be/…"'), '', 'On YouTube, click Share, then Copy, and paste it here.') + '<div class="f prev" id="pv"></div>'
         + field('title', 'Title', input('title', v.title)) + field('category', 'Kind of video', input('category', v.category, 'text', 'list="cats"') + `<datalist id="cats">${cats.map(c => `<option value="${esc(c)}">`).join('')}</datalist>`, '', 'Pick one from the list or type a new one.')
         + `<label class="f"><input type="checkbox" name="main"${v.id && v.id === data.featuredVideo ? ' checked' : ''}>Make this the main video on the website</label>`,
@@ -201,7 +201,7 @@
       url.oninput = pv; pv();
     },
     broadcasts(b, isNew) {
-      openForm(isNew ? 'Add a broadcast' : 'Edit broadcast',
+      openForm(isNew ? 'Add a Broadcast' : 'Edit Broadcast',
         field('kind', 'Where', `<select name="kind">${opts({ radio: 'Radio', tv: 'TV' }, b.kind)}</select>`, 'w3') + field('station', 'Station', input('station', b.station), 'w3')
         + field('title', 'Program name', input('title', b.title)) + field('repeat', 'How often', `<select name="repeat">${opts({ weekly: 'Every week', once: 'One date only' }, b.repeat)}</select>`, 'w2')
         + `<fieldset class="f" data-f="days"><legend>Days</legend>${WEJ.DAYS.map(d => `<label><input type="checkbox" name="days" value="${d}"${WEJ.airdays(b).includes(d) ? ' checked' : ''}>${d}</label>`).join('')}<small>Tick every day it airs. Leave them all empty if it isn’t confirmed yet.</small></fieldset>` + field('date', 'Date', input('date', b.date, 'date'), 'w2')
@@ -244,7 +244,7 @@
       },
       publish: () => publish(),
       async logout() { const r = await api('logout'); if (!r.ok && r.status !== 401) return toast(r.error); mode = 'login'; draw(); },
-      password: () => openForm('Change password', pass('old', 'Current password', 'current-password') + pass('password', 'New password', 'new-password') + pass('again', 'New password again', 'new-password') + '<p class="f">Use at least 12 characters. This signs out every other computer.</p>', async v => {
+      password: () => openForm('Change Password', pass('old', 'Current password', 'current-password') + pass('password', 'New password', 'new-password') + pass('again', 'New password again', 'new-password') + '<p class="f">Use at least 12 characters. This signs out every other computer.</p>', async v => {
         if (v.password !== v.again) return { again: 'The two new passwords don’t match.' };
         const r = await api('password', { old: v.old, password: v.password });
         if (r.status === 401) { mode = 'login'; draw(); }

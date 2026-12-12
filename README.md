@@ -14,9 +14,9 @@ Then open http://localhost:8090 for the site and http://localhost:8090/admin.htm
 
 1. Open `admin.html` (bookmark it; the public pages don't link to it) and sign in.
 2. Add or change shows, videos, photos, radio and TV times, or contact details. Changes stay in that browser until published.
-3. Choose **See the website** to check them, then **Publish now**.
+3. Choose **See the Website** to check them, then **Publish Now**.
 
-The last 30 versions are kept in `private/` on the web host as `backup-….php`. To go back, download one and use Publish, **Open a saved file**.
+The last 30 versions are kept in `private/` on the web host as `backup-….php`. To go back, download one and use Publish, **Open a Saved File**.
 
 On a host without PHP, the editor has no sign-in. Publish then saves a `site-data.js` file to upload into the `data` folder by hand, and only someone with the host's upload password can change the site.
 
@@ -39,7 +39,7 @@ Forgot the password? Delete `private/password.php` on the host and repeat step 4
 
 ## Before going live
 
-- Replace or remove the sample 2027 shows (editor, Shows, Remove all samples).
+- Replace or remove the sample 2027 shows (editor, Shows, Remove All Samples).
 - Fill in the radio day and time. TV times came from https://yourtv.tv/milton/schedule on December 12, 2026.
 - Venue name, address and free parking came from https://www.oakvilleconference.com on December 12, 2026.
 - Remove the `noindex` line from `index.html` so search engines can find the site.

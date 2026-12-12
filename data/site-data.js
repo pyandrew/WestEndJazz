@@ -234,7 +234,7 @@ window.SITE_DATA = {
   "videos": [
     {
       "id": "4Q9aAv3XdC4",
-      "title": "The ongoing saga: from Ella Fitzgerald to Billie Holiday",
+      "title": "The Ongoing Saga: From Ella Fitzgerald to Billie Holiday",
       "category": "Singers",
       "start": 0
     },
@@ -258,7 +258,7 @@ window.SITE_DATA = {
     },
     {
       "id": "MKJ4OKtng8Y",
-      "title": "April in Paris: a tribute to Ella Fitzgerald",
+      "title": "April in Paris: A Tribute to Ella Fitzgerald",
       "category": "Singers",
       "start": 424
     },
@@ -300,25 +300,25 @@ window.SITE_DATA = {
     },
     {
       "id": "psGpoAhp7qE",
-      "title": "Louis Armstrong: What a Wonderful World, part 2",
+      "title": "Louis Armstrong: What a Wonderful World, Part 2",
       "category": "Instrumentalists",
       "start": 0
     },
     {
       "id": "yY9RXX8znWU",
-      "title": "Dizzy Gillespie: the great trumpet virtuoso, part 1",
+      "title": "Dizzy Gillespie: The Great Trumpet Virtuoso, Part 1",
       "category": "Instrumentalists",
       "start": 0
     },
     {
       "id": "sHnCe3KLhZI",
-      "title": "Hilario Durán’s quartet: Impromptu (Chopin)",
+      "title": "Hilario Durán’s Quartet: Impromptu (Chopin)",
       "category": "Instrumentalists",
       "start": 0
     },
     {
       "id": "DeXQHhVg7AQ",
-      "title": "George Gershwin, part 1: Summertime",
+      "title": "George Gershwin, Part 1: Summertime",
       "category": "Composers",
       "start": 0
     },
@@ -348,98 +348,98 @@ window.SITE_DATA = {
     },
     {
       "id": "BBnfI9G2OQ0",
-      "title": "Champs-Élysées: C’est si bon",
-      "category": "Music genres",
+      "title": "Champs-Élysées: C’est Si Bon",
+      "category": "Music Genres",
       "start": 0
     },
     {
       "id": "9G0ycACKN-Q",
-      "title": "Come to the Cabaret, part 1: Charleston",
-      "category": "Music genres",
+      "title": "Come to the Cabaret, Part 1: Charleston",
+      "category": "Music Genres",
       "start": 0
     },
     {
       "id": "alwKRA5plsA",
       "title": "New Orleans: It Don’t Mean a Thing",
-      "category": "Music genres",
+      "category": "Music Genres",
       "start": 0
     },
     {
       "id": "6aGAeoOEBW0",
-      "title": "Elvis goes jazz: Love Me Tender",
-      "category": "Music genres",
+      "title": "Elvis Goes Jazz: Love Me Tender",
+      "category": "Music Genres",
       "start": 0
     },
     {
       "id": "SKtnpm13Cnk",
-      "title": "Brazil: No More Blues, a tribute to Jobim",
-      "category": "Music genres",
+      "title": "Brazil: No More Blues, a Tribute to Jobim",
+      "category": "Music Genres",
       "start": 0
     },
     {
       "id": "BWfM3ZXqHQc",
       "title": "Sicily: Michael Occhipinti and the Sicilian Jazz Project",
-      "category": "Music genres",
+      "category": "Music Genres",
       "start": 0
     },
     {
       "id": "76qWjti3Fzg",
-      "title": "Mexico: Esperanza viva",
-      "category": "Music genres",
+      "title": "Mexico: Esperanza Viva",
+      "category": "Music Genres",
       "start": 236
     },
     {
       "id": "j-H5bGqW17I",
-      "title": "Italian Night with Dominic Mancuso, part 1",
-      "category": "Music genres",
+      "title": "Italian Night with Dominic Mancuso, Part 1",
+      "category": "Music Genres",
       "start": 51
     },
     {
       "id": "2Mv7AZZfpqQ",
       "title": "Peggy Lee and Dinah Shore: I’ve Got Rhythm",
-      "category": "Jazz club",
+      "category": "Jazz Club",
       "start": 0
     },
     {
       "id": "9N-9g_lD5AY",
       "title": "The American Songbook: Black Coffee",
-      "category": "Jazz club",
+      "category": "Jazz Club",
       "start": 0
     },
     {
       "id": "5KWPMiqq2VU",
       "title": "Jessica Lalonde Quartet: My Shining Moment",
-      "category": "Jazz club",
+      "category": "Jazz Club",
       "start": 0
     },
     {
       "id": "lyTnlpTehGU",
       "title": "Mark Kelso and the Jazz Exiles",
-      "category": "Jazz club",
+      "category": "Jazz Club",
       "start": 82
     },
     {
       "id": "StFQ9XALi44",
-      "title": "The Best of Broadway, part 2",
-      "category": "Big bands",
+      "title": "The Best of Broadway, Part 2",
+      "category": "Big Bands",
       "start": 0
     },
     {
       "id": "gJdkUp_qhRA",
       "title": "Glenn Miller: In the Mood",
-      "category": "Big bands",
+      "category": "Big Bands",
       "start": 0
     },
     {
       "id": "ABHRPGImy9s",
       "title": "The Andrews Sisters: Boogie Woogie Bugle Boy",
-      "category": "Big bands",
+      "category": "Big Bands",
       "start": 42
     },
     {
       "id": "VPCa9j-jznY",
-      "title": "Frank Sinatra songs: an evening with Cal Dodd",
-      "category": "Big bands",
+      "title": "Frank Sinatra Songs: An Evening with Cal Dodd",
+      "category": "Big Bands",
       "start": 8
     }
   ],
@@ -447,7 +447,7 @@ window.SITE_DATA = {
     {
       "id": "p0",
       "image": "images/bandstand.jpg",
-      "caption": "Swing Shift Big Band: a tribute to Gene Krupa and Buddy Rich",
+      "caption": "Swing Shift Big Band: A Tribute to Gene Krupa and Buddy Rich",
       "post": ""
     },
     {
@@ -465,13 +465,13 @@ window.SITE_DATA = {
     {
       "id": "p3",
       "image": "images/cal-dodd.jpg",
-      "caption": "An evening with Cal Dodd",
+      "caption": "An Evening with Cal Dodd",
       "post": ""
     },
     {
       "id": "p4",
       "image": "images/singer.jpg",
-      "caption": "A tribute to Louis Armstrong",
+      "caption": "A Tribute to Louis Armstrong",
       "post": ""
     },
     {

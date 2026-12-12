@@ -23,7 +23,7 @@
   // Shows
   const times = e => [['Doors', e.doors], ['Dinner', e.dinner], ['Show', e.show]].filter(t => t[1]).map(t => `${t[0]} ${time(t[1])}`.replace(/ /g, '\u00a0')).join(' · ');
   const place = e => [e.venue, e.address].filter(Boolean).join(', ');
-  const directions = e => (place(e) && !isPast(e) && e.status !== 'cancelled' ? `<a class="btn line" href="https://www.google.com/maps/dir/?api=1&amp;destination=${encodeURIComponent(place(e))}" target="_blank" rel="noopener" aria-label="Get directions to ${esc(e.venue || e.address)}">Get directions</a>` : '');
+  const directions = e => (place(e) && !isPast(e) && e.status !== 'cancelled' ? `<a class="btn line" href="https://www.google.com/maps/dir/?api=1&amp;destination=${encodeURIComponent(place(e))}" target="_blank" rel="noopener" aria-label="Get directions to ${esc(e.venue || e.address)}">Get Directions</a>` : '');
   function where(e) {
     if (!place(e)) return isPast(e) ? '' : '<p class="where">Venue to be announced</p>';
     return `<p class="where"><strong>${esc(e.venue || e.address)}</strong>${e.venue && e.address ? `<br>${esc(e.address)}` : ''}${e.parking && !isPast(e) ? `<br>${esc(e.parking)}` : ''}</p>`;
@@ -31,8 +31,8 @@
   function action(e) {
     if (isPast(e)) return '';
     if (e.status === 'cancelled' || e.status === 'soldout') return `<strong>${WEJ.STATUS[e.status]}</strong>`;
-    if (e.status === 'sale' && link(e.ticketUrl)) return `<a class="btn" href="${esc(link(e.ticketUrl))}" target="_blank" rel="noopener">Get tickets</a>`;
-    return `<strong>${WEJ.STATUS[e.status] || ''}</strong><a class="btn" href="${esc(tel)}">Call to reserve</a>`;
+    if (e.status === 'sale' && link(e.ticketUrl)) return `<a class="btn" href="${esc(link(e.ticketUrl))}" target="_blank" rel="noopener">Get Tickets</a>`;
+    return `<strong>${WEJ.STATUS[e.status] || ''}</strong><a class="btn" href="${esc(tel)}">Call to Reserve</a>`;
   }
   function row(e) {
     const prices = (e.prices || []).filter(p => p.label || p.price), more = prices.length || e.menu;
@@ -50,8 +50,8 @@
   }
   const next = shows.find(e => !isPast(e) && e.status !== 'cancelled');
   $('next').innerHTML = next
-    ? `${next.sample ? '<span class="tag">Sample</span>' : ''}<p>Next show: <strong>${esc(date(next.date))}</strong></p><h2>${esc(next.title)}</h2><p>${times(next)}</p>${next.venue ? `<p>${esc(next.venue)}</p>` : ''}${next.status === 'sale' || next.status === 'soldout' ? action(next) : `<a class="btn" href="${esc(tel)}">Call to reserve</a>`} <a class="btn line" href="#shows">See all shows</a>`
-    : `<h2>New season coming soon</h2><p>Call us to hear about the next show.</p><a class="btn" href="${esc(tel)}">${esc(c.phone)}</a>`;
+    ? `${next.sample ? '<span class="tag">Sample</span>' : ''}<p>Next show: <strong>${esc(date(next.date))}</strong></p><h2>${esc(next.title)}</h2><p>${times(next)}</p>${next.venue ? `<p>${esc(next.venue)}</p>` : ''}${next.status === 'sale' || next.status === 'soldout' ? action(next) : `<a class="btn" href="${esc(tel)}">Call to Reserve</a>`} <a class="btn line" href="#shows">See All Shows</a>`
+    : `<h2>New Season Coming Soon</h2><p>Call us to hear about the next show.</p><a class="btn" href="${esc(tel)}">${esc(c.phone)}</a>`;
 
   const years = [...new Set(shows.map(e => e.date.slice(0, 4)))].sort().reverse();
   function showYear(y) {
@@ -67,7 +67,7 @@
   const ticks = Array.from({ length: 21 }, (_, i) => `<path d="M${196 + i * 10} ${i % 5 ? 112 : 102}V126" stroke="#16110f" stroke-width="3"/>`).join('');
   const RADIO = `<svg viewBox="0 0 440 290" preserveAspectRatio="xMinYMid" role="img" aria-label="Radio tuned to 91.1 FM"><path d="M356 54 408 4" stroke="#16110f" stroke-width="5"/><path d="M130 54V36h150v18" fill="none" stroke="#16110f" stroke-width="10"/><rect x="20" y="52" width="400" height="222" rx="26" fill="#ffd65c"/><path d="M20 240h400v8a26 26 0 0 1-26 26H46a26 26 0 0 1-26-26z" fill="#e0b030"/><circle cx="104" cy="148" r="64" fill="#16110f"/>${[52, 40, 28, 16].map(r => `<circle cx="104" cy="148" r="${r}" fill="none" stroke="#ffd65c" stroke-width="3"/>`).join('')}<rect x="184" y="76" width="218" height="80" rx="8" fill="#fff"/>${ticks}<path d="M228 82v68" stroke="#d92f0a" stroke-width="6"/><text x="240" y="97" font-family="Archivo,Arial" font-weight="800" font-size="18" fill="#d92f0a">91.1</text><text x="196" y="147" font-family="Archivo,Arial" font-weight="600" font-size="15" fill="#16110f">88</text><text x="375" y="147" font-family="Archivo,Arial" font-weight="600" font-size="15" fill="#16110f">108</text><circle cx="228" cy="200" r="24" fill="#16110f"/><path d="M228 200l10-17" stroke="#fff" stroke-width="5"/><circle cx="358" cy="200" r="24" fill="#16110f"/><path d="M358 200l-13-14" stroke="#fff" stroke-width="5"/></svg>`;
   const air = data.broadcasts.filter(b => b.repeat !== 'once' || b.date >= today);
-  $('air').innerHTML = air.map(b => `<article class="cast">${b.kind === 'tv' ? TV : RADIO}<div><p class="time">${esc(WEJ.airtime(b))}</p><h3>${esc(b.title)}</h3><p>${esc(b.station)}${b.area ? `<br>${esc(b.area)}` : ''}</p>${b.note ? `<p>${esc(b.note)}</p>` : ''}${link(b.link) ? `<p><a href="${esc(link(b.link))}" target="_blank" rel="noopener">${b.kind === 'tv' ? 'See the full TV schedule' : 'Listen online'}</a></p>` : ''}</div></article>`).join('') || '<p class="empty">No broadcasts scheduled right now.</p>';
+  $('air').innerHTML = air.map(b => `<article class="cast">${b.kind === 'tv' ? TV : RADIO}<div><p class="time">${esc(WEJ.airtime(b))}</p><h3>${esc(b.title)}</h3><p>${esc(b.station)}${b.area ? `<br>${esc(b.area)}` : ''}</p>${b.note ? `<p>${esc(b.note)}</p>` : ''}${link(b.link) ? `<p><a href="${esc(link(b.link))}" target="_blank" rel="noopener">${b.kind === 'tv' ? 'See the Full TV Schedule' : 'Listen Online'}</a></p>` : ''}</div></article>`).join('') || '<p class="empty">No broadcasts scheduled right now.</p>';
 
   // Photos, plus any Instagram posts chosen in the editor
   $('wall').innerHTML = [...data.photos].sort((a, b) => !!WEJ.instagram(a.post) - !!WEJ.instagram(b.post)).map(p => {
@@ -86,7 +86,7 @@
     if (!canEmbed) return window.open(latest ? 'https://www.youtube.com/playlist?list=' + list : watch(v), '_blank', 'noopener');
     const f = document.createElement('iframe');
     f.src = 'https://www.youtube-nocookie.com/embed/' + (latest ? `videoseries?list=${list}&autoplay=1&rel=0` : `${v.id}?autoplay=1&rel=0&start=${+v.start || 0}`);
-    f.title = latest ? 'Newest uploads from YouTube' : v.title;
+    f.title = latest ? 'Newest Uploads from YouTube' : v.title;
     f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin';
     $('player').replaceChildren(f); $('now').textContent = f.title;
     current = id; mark(); $('player').scrollIntoView({ block: 'nearest' });
@@ -101,7 +101,7 @@
   const cats = ['All', ...new Set(vids.map(v => v.category).filter(Boolean))];
   function choose(cat) {
     $('cats').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.textContent === cat));
-    $('playlist').innerHTML = (cat === 'All' && list ? '<button class="vid" type="button" data-id="latest"><i></i><span>Newest uploads from YouTube</span></button>' : '')
+    $('playlist').innerHTML = (cat === 'All' && list ? '<button class="vid" type="button" data-id="latest"><i></i><span>Newest Uploads from YouTube</span></button>' : '')
       + vids.filter(v => cat === 'All' || v.category === cat).map(v => `<button class="vid" type="button" data-id="${esc(v.id)}"><img src="${esc(WEJ.thumb(v.id))}" alt="" loading="lazy"><span>${esc(v.title)}</span></button>`).join('');
     $('playlist').scrollTop = 0; mark();
   }

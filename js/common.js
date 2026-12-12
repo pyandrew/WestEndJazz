@@ -71,7 +71,7 @@ const WEJ = (() => {
   const airdays = b => DAYS.filter(d => (Array.isArray(b.days) ? b.days : [b.day]).includes(d));
   function daytext(b) {
     const d = airdays(b);
-    if (d.length === 7) return 'Every day';
+    if (d.length === 7) return 'Every Day';
     if (d.join() === DAYS.slice(0, 5).join()) return 'Weekdays';
     const s = d.map(x => x + 's');
     return s.length < 2 ? s.join('') : s.slice(0, -1).join(', ') + ' and ' + s.at(-1);
@@ -79,10 +79,10 @@ const WEJ = (() => {
   function airtime(b) {
     const when = b.repeat === 'once' ? date(b.date, { weekday: 'long', month: 'long', day: 'numeric' }) : daytext(b);
     if (when && b.time) return `${when}, ${time(b.time)}`;
-    if (when) return `${when}, time to be confirmed`;
-    if (b.time) return `${time(b.time)}, day to be confirmed`;
-    return 'Day and time to be confirmed';
+    if (when) return `${when}, Time to Be Confirmed`;
+    if (b.time) return `${time(b.time)}, Day to Be Confirmed`;
+    return 'Day and Time to Be Confirmed';
   }
-  const STATUS = { sale: 'Tickets on sale', soon: 'Tickets coming soon', soldout: 'Sold out', cancelled: 'Cancelled', hidden: 'Hidden from the website' };
+  const STATUS = { sale: 'Tickets on Sale', soon: 'Tickets Coming Soon', soldout: 'Sold Out', cancelled: 'Cancelled', hidden: 'Hidden from the website' };
   return { esc, clone, link, image, today, date, time, youtube, playlist, instagram, thumb, published, draft, save, discard, toFile, fromFile, airtime, airdays, DAYS, STATUS };
 })();
