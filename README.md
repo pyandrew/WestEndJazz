@@ -13,7 +13,7 @@ Then open http://localhost:8090 for the site and http://localhost:8090/admin.htm
 ## Updating the site
 
 1. Open `admin.html` (bookmark it; the public pages don't link to it) and sign in.
-2. Add or change shows, videos, photos, radio and TV times, or contact details. Changes stay in that browser until published.
+2. Add or change shows, videos, photos (including the big banner photo), radio and TV times, or contact details. Changes stay in that browser until published.
 3. Choose **See the Website** to check them, then **Publish Now**.
 
 The last 30 versions are kept in `private/` on the web host as `backup-….php`. To go back, download one and use Publish, **Open a Saved File**.

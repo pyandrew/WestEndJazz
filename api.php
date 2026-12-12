@@ -141,12 +141,16 @@ if ($action === 'publish') {
   $out = new stdClass();
   $out->updated = '';
   $out->contact = $d->contact;
+  $okay = function ($img) { return is_string($img) && ($img === '' || preg_match('#^(images/[\w.-]+|https://\S+)$#D', $img)); };
+  if (isset($d->banner)) {
+    if (!is_object($d->banner) || !$okay($d->banner->image ?? '')) fail('The banner photo hasn’t been uploaded. Please try again.');
+    $out->banner = $d->banner;
+  }
   foreach (['events', 'broadcasts', 'videos', 'photos'] as $k) {
     if (!is_array($d->$k ?? null) || count($d->$k) > 2000) fail('That isn’t a West End Jazz website file.');
     foreach ($d->$k as $item) {
       if (!is_object($item)) fail('That isn’t a West End Jazz website file.');
-      $img = $item->image ?? '';
-      if (!is_string($img) || ($img !== '' && !preg_match('#^(images/[\w.-]+|https://\S+)$#D', $img))) fail('One of the photos hasn’t been uploaded. Please try again.');
+      if (!$okay($item->image ?? '')) fail('One of the photos hasn’t been uploaded. Please try again.');
     }
     $out->$k = $d->$k;
   }

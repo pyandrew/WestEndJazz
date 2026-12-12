@@ -7,6 +7,7 @@
   const uid = () => 'x' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
   const today = WEJ.today(), thisYear = +today.slice(0, 4);
   const TABS = { events: 'Shows', videos: 'Videos', photos: 'Photos', broadcasts: 'Radio and TV', contact: 'Contact Details', publish: 'Publish' };
+  const BANNER = 'images/bandstand.jpg'; // used until a banner photo is chosen
   const opts = (o, v) => Object.entries(o).map(([k, t]) => `<option value="${esc(k)}"${k === String(v ?? '') ? ' selected' : ''}>${esc(t)}</option>`).join('');
   const field = (name, label, control, w = '', help = '') => `<label class="f ${w}" data-f="${name}"><span>${label}</span>${control}${help ? `<small>${help}</small>` : ''}</label>`;
   const input = (name, v, type = 'text', more = '') => `<input name="${name}" type="${type}" value="${esc(v ?? '')}" ${more}>`;
@@ -34,7 +35,7 @@
     const main = document.querySelector('main'); main.inert = true; $('state').textContent = 'Publishing. Please keep this page open.';
     let r = { ok: true };
     // Photos go up one at a time, then the rest of the website.
-    for (const item of [...data.events, ...data.photos]) {
+    for (const item of [...data.events, ...data.photos, data.banner || {}]) {
       if (!/^data:/.test(item.image || '')) continue;
       r = await api('photo', { image: item.image });
       if (!r.ok) break;
@@ -73,7 +74,10 @@
     videos: () => `<div class="head"><h2>Videos</h2><button class="btn" data-do="add">Add a Video</button></div><p>Upload to YouTube as usual, then add the link here. Videos appear on the website in this order.</p>
       ${data.videos.map((v, i) => `<div class="item"><img src="${esc(WEJ.thumb(v.id))}" alt="" loading="lazy"><div><b>${esc(v.title)}</b>${esc(v.category)}${v.id === data.featuredVideo ? '<br><span class="tag">Main video</span>' : ''}</div>
         <div class="acts"><button class="btn line" data-do="up" data-id="${esc(v.id)}"${i ? '' : ' disabled'}>Move Up</button><button class="btn line" data-do="edit" data-id="${esc(v.id)}">Edit</button><button class="btn line" data-do="del" data-id="${esc(v.id)}">Delete</button></div></div>`).join('')}`,
-    photos: () => `<div class="head"><h2>Photos</h2><button class="btn" data-do="add">Add a Photo</button></div><p>Add a photo from your computer, or paste the link to an Instagram post. The first photo is shown largest.</p>
+    photos: () => `<div class="head"><h2>Banner Photo</h2></div><p>The big picture at the top of the home page.</p>
+      <div class="item banner"><img src="${esc(image(data.banner?.image) || BANNER)}" alt=""><div><b>${image(data.banner?.image) ? 'Your Photo' : 'Original Photo'}</b></div>
+        <div class="acts"><button class="btn line" data-do="banner">Change Photo</button>${image(data.banner?.image) ? '<button class="btn line" data-do="unbanner">Use Original Photo</button>' : ''}</div></div>
+      <div class="head second"><h2>Photos</h2><button class="btn" data-do="add">Add a Photo</button></div><p>Add a photo from your computer, or paste the link to an Instagram post. The first photo is shown largest.</p>
       ${data.photos.map((p, i) => `<div class="item">${image(p.image) ? `<img src="${esc(image(p.image))}" alt="">` : '<i></i>'}<div><b>${esc(p.caption || 'No caption')}</b>${WEJ.instagram(p.post) ? 'Instagram post' : ''}</div>
         <div class="acts"><button class="btn line" data-do="up" data-id="${esc(p.id)}"${i ? '' : ' disabled'}>Move Up</button><button class="btn line" data-do="edit" data-id="${esc(p.id)}">Edit</button><button class="btn line" data-do="del" data-id="${esc(p.id)}">Delete</button></div></div>`).join('')}`,
     broadcasts: () => `<div class="head"><h2>Radio and TV</h2><button class="btn" data-do="add">Add a Broadcast</button></div><p>Add a weekly time slot, or a single date for a special program. Single dates disappear from the website once they have passed.</p>
@@ -121,8 +125,8 @@
   const put = (key, item) => { const i = data[key].findIndex(x => x.id === item.id); if (i < 0) data[key].push(item); else data[key][i] = item; };
 
   // Shrinks a photo so it can travel inside the website file.
-  async function shrink(file) {
-    const bmp = await createImageBitmap(file), k = Math.min(1, 1000 / Math.max(bmp.width, bmp.height)), cv = document.createElement('canvas');
+  async function shrink(file, max = 1000) {
+    const bmp = await createImageBitmap(file), k = Math.min(1, max / Math.max(bmp.width, bmp.height)), cv = document.createElement('canvas');
     cv.width = Math.round(bmp.width * k); cv.height = Math.round(bmp.height * k);
     const g = cv.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, cv.width, cv.height); g.drawImage(bmp, 0, 0, cv.width, cv.height);
     return cv.toDataURL('image/jpeg', .78);
@@ -132,6 +136,21 @@
   const places = () => new Map([...data.events, data.contact].filter(p => p.venue).map(p => [p.venue, p]));
 
   const forms = {
+    banner() {
+      const b = data.banner || {}; let photo = b.image || '';
+      openForm('Change Banner Photo',
+        field('file', 'Photo from your computer', '<input name="file" type="file" accept="image/*">', '', 'A wide photo works best, at least 1600 pixels across.')
+        + field('focus', 'Part to keep in view', `<select name="focus">${opts({ left: 'Left side', middle: 'Middle', right: 'Right side' }, b.focus || 'middle')}</select>`, 'w3', 'The edges are trimmed to fit different screens.')
+        + '<div class="f" id="photo"></div>' + field('alt', 'What the photo shows', input('alt', b.alt), '', 'Read aloud to visitors who can’t see it. For example: A singer on stage with a big band.'),
+        v => {
+          if (!photo) return { file: 'Please choose a photo.' };
+          return !commit('Banner photo changed.', () => { data.banner = { image: photo, focus: v.focus, alt: v.alt.trim() }; });
+        });
+      const f = $('form').elements;
+      const pic = () => { $('photo').innerHTML = image(photo) ? `<span>Roughly how it will look on a computer</span><img class="crop" src="${esc(image(photo))}" alt="Chosen photo" style="object-position:${WEJ.focus(f.focus.value)}">` : ''; };
+      pic(); f.focus.onchange = pic;
+      f.file.onchange = async x => { const p = x.target.files[0]; if (!p) return; try { photo = await shrink(p, 1800); f.alt.value = ''; pic(); } catch { x.target.value = ''; toast('That file could not be opened as a photo. Try a JPG or PNG.'); } };
+    },
     events(e, isNew) {
       let photo = e.image || '';
       const prices = (e.prices || []).map(p => `${p.label}: ${p.price}`).join('\n');
@@ -236,6 +255,8 @@
       edit: () => forms[tab](item),
       copy: () => forms.events({ ...WEJ.clone(item), id: uid(), date: '', ticketUrl: '', status: 'soon', sample: false }, true),
       del: () => commit(`“${item.title || item.caption || 'Photo'}” deleted.`, () => { data[tab] = data[tab].filter(x => x.id !== id); }),
+      banner: () => forms.banner(),
+      unbanner: () => commit('Original photo restored.', () => { delete data.banner; }),
       up: () => commit('Moved up.', () => { const l = data[tab], i = l.indexOf(item); l.splice(i - 1, 0, l.splice(i, 1)[0]); }),
       samples: () => commit('Sample shows removed.', () => { data.events = data.events.filter(x => !x.sample); }),
       download() {
@@ -274,6 +295,7 @@
     commit('Contact details saved.', () => { data.contact = { ...data.contact, ...v }; });
   });
   document.addEventListener('change', async e => {
+    const fixed = e.target.closest('.bad'); if (fixed) { fixed.classList.remove('bad'); fixed.querySelector('.err')?.remove(); }
     if (e.target.id !== 'open' || !e.target.files[0]) return;
     try { const d = WEJ.fromFile(await e.target.files[0].text()); commit('File opened.', () => { data = d; }); } catch { toast('That isn’t a West End Jazz website file.'); }
   });

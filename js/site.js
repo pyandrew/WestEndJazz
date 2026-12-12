@@ -14,6 +14,10 @@
   $('channel').href = $('yt').href = link(c.youtubeChannel) || 'https://www.youtube.com/';
   document.querySelectorAll('[data-instagram]').forEach(a => { a.hidden = !link(c.instagram); a.href = link(c.instagram) || '#'; });
 
+  // Banner photo chosen in the editor; otherwise the one in index.html stays.
+  const b = data.banner || {};
+  if (image(b.image)) { const i = $('banner'); i.removeAttribute('width'); i.removeAttribute('height'); i.src = image(b.image); i.alt = b.alt || 'West End Jazz'; i.style.objectPosition = WEJ.focus(b.focus); }
+
   const samples = data.events.some(e => e.sample) ? 'Shows marked “Sample” are made-up examples, not real bookings.' : '';
   if (draft || samples) {
     $('notice').hidden = false;

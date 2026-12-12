@@ -8,6 +8,9 @@ const WEJ = (() => {
   const link = u => (/^https?:\/\//i.test(String(u || '').trim()) ? String(u).trim() : '');
   const image = u => (/^(images\/[\w.-]+|https:\/\/|data:image\/(jpeg|png|webp);base64,)/.test(u || '') ? u : '');
 
+  // Which part of the banner photo stays in view when its edges are trimmed.
+  const focus = f => ({ left: '15% 40%', right: '85% 40%' }[f] || '50% 40%');
+
   const day = iso => { const [y, m, d] = String(iso).split('-').map(Number); return new Date(y, m - 1, d); };
   const today = () => { const n = new Date(); return [n.getFullYear(), n.getMonth() + 1, n.getDate()].map(x => String(x).padStart(2, '0')).join('-'); };
   const date = (iso, opt = { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }) => (iso ? day(iso).toLocaleDateString('en-CA', opt) : '');
@@ -84,5 +87,5 @@ const WEJ = (() => {
     return 'Day and Time to Be Confirmed';
   }
   const STATUS = { sale: 'Tickets on Sale', soon: 'Tickets Coming Soon', soldout: 'Sold Out', cancelled: 'Cancelled', hidden: 'Hidden from the website' };
-  return { esc, clone, link, image, today, date, time, youtube, playlist, instagram, thumb, published, draft, save, discard, toFile, fromFile, airtime, airdays, DAYS, STATUS };
+  return { esc, clone, link, image, focus, today, date, time, youtube, playlist, instagram, thumb, published, draft, save, discard, toFile, fromFile, airtime, airdays, DAYS, STATUS };
 })();
