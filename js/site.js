@@ -50,7 +50,7 @@
   function row(e) {
     const prices = (e.prices || []).filter(p => p.label || p.price), more = prices.length || e.menu;
     return `<article class="show${isPast(e) ? ' past' : e === next ? ' next' : ''}${image(e.image) ? '' : ' bare'}">
-      <div class="when"><b>${+e.date.slice(8)}</b><span>${esc(date(e.date, { month: 'long' }))}<br>${esc(date(e.date, { weekday: 'long' }))}</span></div>
+      <time class="when" datetime="${esc(e.date)}"><i>${esc(date(e.date, { month: 'long' }).slice(0, 3))}</i> <b>${+e.date.slice(8)}</b> <span>${esc(date(e.date, { weekday: 'long' }))}</span></time>
       ${image(e.image) ? `<img src="${esc(image(e.image))}" alt="" loading="lazy">` : ''}
       <div class="info">${e === next ? '<span class="tag red">Next Show</span>' : isPast(e) ? '<span class="tag grey">Past Show</span>' : ''}${e.sample ? '<span class="tag">Sample</span>' : ''}<h3>${esc(e.title)}</h3>
         ${e.performers ? `<p><strong>${esc(e.performers)}</strong></p>` : ''}${e.description ? `<p>${esc(e.description)}</p>` : ''}
