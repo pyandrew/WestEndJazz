@@ -12,7 +12,7 @@ It's plain HTML, CSS and JavaScript, with no build step, no database and no GitH
 
 Ask him for:
 
-- [ ] His 2027 show dates. The five 2027 shows on the site are samples.
+- [ ] His 2027 show dates. The five 2027 shows and the December 20, 2026 show on the site are samples.
 - [ ] His day and time on JAZZ.FM91
 - [ ] A few sentences for an About section: how West End Jazz started, who runs it, and what a night is like. The old site has no About wording to reuse. A photo of him would be nice too.
 - [ ] Whether people should reserve by phone, email or both. Each show has both buttons for now. Also confirm that editor@ic.ca is the right address.

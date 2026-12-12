@@ -197,6 +197,25 @@ window.SITE_DATA = {
       "venue": "",
       "address": "",
       "parking": ""
+    },
+    {
+      "id": "s26-1",
+      "date": "2026-12-20",
+      "doors": "16:00",
+      "dinner": "17:00",
+      "show": "18:00",
+      "title": "A Swinging Christmas",
+      "description": "Holiday favourites from the big band.",
+      "performers": "",
+      "menu": "",
+      "image": "images/bandstand.jpg",
+      "status": "soon",
+      "ticketUrl": "",
+      "prices": [],
+      "sample": true,
+      "venue": "Oakville Conference & Banquet Centre",
+      "address": "2515 Wyecroft Rd, Oakville, Ontario",
+      "parking": "Free on-site parking."
     }
   ],
   "broadcasts": [

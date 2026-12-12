@@ -26,6 +26,7 @@
   }
 
   // Shows
+  const next = shows.find(e => !isPast(e) && e.status !== 'cancelled');
   const times = e => [['Doors', e.doors], ['Dinner', e.dinner], ['Show', e.show]].filter(t => t[1]).map(t => `${t[0]} ${time(t[1])}`.replace(/ /g, '\u00a0')).join(' · ');
   const place = e => [e.venue, e.address].filter(Boolean).join(', ');
   const directions = e => (place(e) && !isPast(e) && e.status !== 'cancelled' ? `<a class="btn line" href="https://www.google.com/maps/dir/?api=1&amp;destination=${encodeURIComponent(place(e))}" target="_blank" rel="noopener" aria-label="Get directions to ${esc(e.venue || e.address)}">Get Directions</a>` : '');
@@ -48,10 +49,10 @@
   }
   function row(e) {
     const prices = (e.prices || []).filter(p => p.label || p.price), more = prices.length || e.menu;
-    return `<article class="show${isPast(e) ? ' past' : ''}${image(e.image) ? '' : ' bare'}">
+    return `<article class="show${isPast(e) ? ' past' : e === next ? ' next' : ''}${image(e.image) ? '' : ' bare'}">
       <div class="when"><b>${+e.date.slice(8)}</b><span>${esc(date(e.date, { month: 'long' }))}<br>${esc(date(e.date, { weekday: 'long' }))}</span></div>
       ${image(e.image) ? `<img src="${esc(image(e.image))}" alt="" loading="lazy">` : ''}
-      <div class="info">${e.sample ? '<span class="tag">Sample</span>' : ''}<h3>${esc(e.title)}</h3>
+      <div class="info">${e === next ? '<span class="tag red">Next Show</span>' : isPast(e) ? '<span class="tag grey">Past Show</span>' : ''}${e.sample ? '<span class="tag">Sample</span>' : ''}<h3>${esc(e.title)}</h3>
         ${e.performers ? `<p><strong>${esc(e.performers)}</strong></p>` : ''}${e.description ? `<p>${esc(e.description)}</p>` : ''}
         ${times(e) ? `<p>${times(e)}</p>` : ''}
         ${where(e)}
@@ -60,7 +61,6 @@
           ${e.menu ? `<p>${esc(e.menu)}</p>` : ''}</details>` : ''}
       </div><div class="act">${action(e)}${email(e)}${directions(e)}</div></article>`;
   }
-  const next = shows.find(e => !isPast(e) && e.status !== 'cancelled');
   $('next').innerHTML = next
     ? `${next.sample ? '<span class="tag">Sample</span>' : ''}<p>Next show: <strong>${esc(date(next.date))}</strong></p><h2>${esc(next.title)}</h2><p>${times(next)}</p>${next.venue ? `<p>${esc(next.venue)}</p>` : ''}${next.status === 'sale' || next.status === 'soldout' ? action(next) : `<a class="btn" href="${esc(tel)}">Call to Reserve</a>`} <a class="btn line" href="#shows">See All Shows</a>`
     : `<h2>New Season Coming Soon</h2><p>Call us to hear about the next show.</p><a class="btn" href="${esc(tel)}">${esc(c.phone)}</a>`;
@@ -68,9 +68,7 @@
   const years = [...new Set(shows.map(e => e.date.slice(0, 4)))].sort().reverse();
   function showYear(y) {
     $('years').innerHTML = years.map(v => `<button type="button" aria-pressed="${v === y}">${v}</button>`).join('');
-    // Calendar order. Partway through a year, upcoming shows come first and finished ones follow under their own heading.
-    const all = shows.filter(e => e.date.startsWith(y)), past = all.filter(isPast), coming = all.filter(e => !isPast(e));
-    $('list').innerHTML = [...coming.map(row), past.length && coming.length ? '<h3 class="earlier">Earlier This Year</h3>' : '', ...past.map(row)].join('') || '<p class="empty">New dates will be posted here soon.</p>';
+    $('list').innerHTML = shows.filter(e => e.date.startsWith(y)).map(row).join('') || '<p class="empty">New dates will be posted here soon.</p>'; // calendar order
   }
   $('years').onclick = e => { if (e.target.matches('button')) showYear(e.target.textContent); };
   showYear(next ? next.date.slice(0, 4) : years[0] || '');
