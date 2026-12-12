@@ -32,5 +32,5 @@ The editor cannot change the live site by itself. Only someone with the web host
 - `index.html`, `js/site.js`, `css/style.css`: the public site
 - `admin.html`, `js/admin.js`, `css/admin.css`: the editor
 - `js/common.js`: shared by both
-- `images/`: stills from West End Jazz's own YouTube videos, and the gala picture from the old site
+- `images/`: stills from West End Jazz's own YouTube videos, and the gala picture from the old site, plus the new logo (footer) and tab icon
 - `logo-ideas/`: three new logo sketches to compare. Not linked from the site; safe to delete
