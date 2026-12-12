@@ -39,6 +39,13 @@
     if (e.status === 'sale' && link(e.ticketUrl)) return `<a class="btn" href="${esc(link(e.ticketUrl))}" target="_blank" rel="noopener">Get Tickets</a>`;
     return `<strong>${WEJ.STATUS[e.status] || ''}</strong><a class="btn" href="${esc(tel)}">Call to Reserve</a>`;
   }
+  // Starts an email with the show already filled in. Shown wherever the row says Call to Reserve.
+  function email(e) {
+    if (!c.email || isPast(e) || ['cancelled', 'soldout'].includes(e.status) || (e.status === 'sale' && link(e.ticketUrl))) return '';
+    const show = `${e.title}, ${date(e.date)}`;
+    const body = `Hello,\r\n\r\nI would like to reserve for ${show}.\r\n\r\nNumber of people: \r\nName: \r\nPhone: \r\n`;
+    return `<a class="btn line" href="mailto:${esc(c.email)}?subject=${encodeURIComponent('Reservation: ' + show)}&amp;body=${encodeURIComponent(body)}" aria-label="Email to reserve for ${esc(show)}">Email to Reserve</a>`;
+  }
   function row(e) {
     const prices = (e.prices || []).filter(p => p.label || p.price), more = prices.length || e.menu;
     return `<article class="show${isPast(e) ? ' past' : ''}${image(e.image) ? '' : ' bare'}">
@@ -51,7 +58,7 @@
         ${more ? `<details><summary>${[prices.length && 'Prices', e.menu && 'Menu'].filter(Boolean).join(' and ').replace('and M', 'and m')}</summary>
           ${prices.length ? `<ul>${prices.map(p => `<li><span>${esc(p.label)}</span><b>${esc(p.price)}</b></li>`).join('')}</ul><p class="small">Prices do not include HST and gratuity.</p>` : ''}
           ${e.menu ? `<p>${esc(e.menu)}</p>` : ''}</details>` : ''}
-      </div><div class="act">${action(e)}${directions(e)}</div></article>`;
+      </div><div class="act">${action(e)}${email(e)}${directions(e)}</div></article>`;
   }
   const next = shows.find(e => !isPast(e) && e.status !== 'cancelled');
   $('next').innerHTML = next

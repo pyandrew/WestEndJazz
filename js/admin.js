@@ -160,7 +160,7 @@
         + field('venue', 'Venue', input('venue', e.venue, 'text', 'list="venues"') + `<datalist id="venues">${[...places().keys()].map(p => `<option value="${esc(p)}">`).join('')}</datalist>`, '', 'Pick a venue you’ve used before and the address and parking fill in for you.')
         + field('address', 'Venue address', input('address', e.address), '', 'Used for the Get Directions button.') + field('parking', 'Parking', input('parking', e.parking), '', 'For example: Free on-site parking.')
         + field('performers', 'Performers', input('performers', e.performers)) + field('description', 'About the show', area('description', e.description))
-        + field('ticketUrl', 'Ticket link', input('ticketUrl', e.ticketUrl, 'url', 'placeholder="https://form.jotform.com/…"'), '', 'Paste your JotForm link. Leave it empty to show “Call to Reserve”.')
+        + field('ticketUrl', 'Ticket link', input('ticketUrl', e.ticketUrl, 'url', 'placeholder="https://form.jotform.com/…"'), '', 'Paste your JotForm link. Leave it empty to show the Call to Reserve and Email to Reserve buttons.')
         + field('prices', 'Prices', area('prices', prices), '', 'One per line, like this: Dinner and show: $80') + field('menu', 'Dinner menu', area('menu', e.menu))
         + field('photo', 'Photo', '<input name="photo" type="file" accept="image/*">', 'prev') + '<div class="f" id="photo"></div>',
         async v => {
