@@ -42,14 +42,12 @@
   </section>
 
   <section class="band dark" id="videos">
-    <div class="head"><h2>Watch past concerts</h2><a class="btn line" id="channel" target="_blank" rel="noopener">Our YouTube channel</a></div>
+    <div class="head"><h2>Watch past concerts</h2><a id="channel" target="_blank" rel="noopener">See our YouTube channel</a></div>
+    <div id="cats" role="group" aria-label="Choose a kind of video"></div>
     <div class="stage">
-      <div id="player"></div>
-      <div><p id="now"></p><button class="btn line" id="latest" type="button">Play latest from YouTube</button></div>
+      <div><div id="player"></div><p id="now" aria-live="polite"></p></div>
+      <div class="side"><div id="playlist" tabindex="0" role="group" aria-label="Videos"></div></div>
     </div>
-    <div id="cats" class="chips" role="group" aria-label="Choose a kind of video"></div>
-    <div id="grid"></div>
-    <button class="btn line" id="more" type="button">Show all videos</button>
   </section>
 
   <section class="band sun" id="photos">

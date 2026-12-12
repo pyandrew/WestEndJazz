@@ -47,7 +47,7 @@
       const c = data.contact;
       return `<div class="head"><h2>Contact details</h2></div><form class="plain" id="contact" novalidate>${field('phone', 'Phone', input('phone', c.phone, 'tel'), 'w3')}${field('email', 'Email', input('email', c.email, 'email'), 'w3')}
         ${field('venue', 'Venue name', input('venue', c.venue))}${field('address', 'Venue address', input('address', c.address))}${field('policy', 'Ticket policy', area('policy', c.policy))}
-        ${field('instagram', 'Instagram page link', input('instagram', c.instagram, 'url'))}${field('youtubeChannel', 'YouTube channel link', input('youtubeChannel', c.youtubeChannel, 'url'))}${field('youtubePlaylist', 'YouTube playlist for “Play latest”', input('youtubePlaylist', c.youtubePlaylist), '', 'This plays your newest uploads automatically. To show jazz only, make a jazz playlist on YouTube and paste its link here.')}
+        ${field('instagram', 'Instagram page link', input('instagram', c.instagram, 'url'))}${field('youtubeChannel', 'YouTube channel link', input('youtubeChannel', c.youtubeChannel, 'url'))}${field('youtubePlaylist', 'YouTube playlist for “Newest uploads”', input('youtubePlaylist', c.youtubePlaylist), '', 'This plays your newest uploads automatically. To show jazz only, make a jazz playlist on YouTube and paste its link here.')}
         <div class="f"><button class="btn">Save contact details</button></div></form>`;
     },
     publish: () => `<div class="head"><h2>Publish</h2></div>${dirty ? '' : '<p>You have no unpublished changes.</p>'}

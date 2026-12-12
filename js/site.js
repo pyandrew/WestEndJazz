@@ -73,36 +73,34 @@
   // Videos. YouTube refuses to play inside a page opened straight from disk, so link out in that case.
   const canEmbed = location.protocol !== 'file:', vids = data.videos.filter(v => WEJ.youtube(v.id));
   const watch = v => `https://www.youtube.com/watch?v=${v.id}${v.start ? `&t=${+v.start}s` : ''}`;
-  function frame(path, title) {
+  let current = '';
+  function mark() { $('playlist').querySelectorAll('.vid').forEach(b => b.setAttribute('aria-current', b.dataset.id === current)); }
+  function play(id) {
+    const v = vids.find(x => x.id === id), latest = id === 'latest';
+    if (!canEmbed) return window.open(latest ? 'https://www.youtube.com/playlist?list=' + list : watch(v), '_blank', 'noopener');
     const f = document.createElement('iframe');
-    f.src = 'https://www.youtube-nocookie.com/embed/' + path; f.title = title;
+    f.src = 'https://www.youtube-nocookie.com/embed/' + (latest ? `videoseries?list=${list}&autoplay=1&rel=0` : `${v.id}?autoplay=1&rel=0&start=${+v.start || 0}`);
+    f.title = latest ? 'Newest uploads from YouTube' : v.title;
     f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin';
-    $('player').replaceChildren(f); $('now').textContent = title;
+    $('player').replaceChildren(f); $('now').textContent = f.title;
+    current = id; mark(); $('player').scrollIntoView({ block: 'nearest' });
   }
-  function play(v) {
-    if (!canEmbed) return window.open(watch(v), '_blank', 'noopener');
-    frame(`${v.id}?autoplay=1&rel=0&start=${+v.start || 0}`, v.title);
-    $('player').scrollIntoView({ block: 'nearest' });
-  }
-  const star = vids.find(v => v.id === data.featuredVideo) || vids[0];
+  const list = WEJ.playlist(c.youtubePlaylist), star = vids.find(v => v.id === data.featuredVideo) || vids[0];
   if (star) {
-    $('player').innerHTML = `<button type="button"><img src="${esc(WEJ.thumb(star.id).replace('hqdefault', 'maxresdefault'))}" alt=""><span class="play">Play video</span></button>`;
-    $('player').firstChild.onclick = () => play(star); $('now').textContent = star.title;
+    current = star.id;
+    $('player').innerHTML = `<button type="button" aria-label="Play ${esc(star.title)}"><img src="${esc(WEJ.thumb(star.id).replace('hqdefault', 'maxresdefault'))}" alt=""><span class="play"></span></button>`;
+    $('player').firstChild.onclick = () => play(star.id); $('now').textContent = star.title;
   }
-  const list = WEJ.playlist(c.youtubePlaylist);
-  $('latest').hidden = !list;
-  $('latest').onclick = () => canEmbed ? frame(`videoseries?list=${list}&autoplay=1&rel=0`, 'Latest from YouTube') : window.open('https://www.youtube.com/playlist?list=' + list, '_blank', 'noopener');
 
   const cats = ['All', ...new Set(vids.map(v => v.category).filter(Boolean))];
-  let cat = 'All', all = false;
-  function grid() {
-    const hit = vids.filter(v => cat === 'All' || v.category === cat), cut = all ? hit : hit.slice(0, 8);
-    $('cats').innerHTML = cats.map(k => `<button type="button" aria-pressed="${k === cat}">${esc(k)}</button>`).join('');
-    $('grid').innerHTML = cut.map(v => `<button class="vid" type="button" data-id="${esc(v.id)}"><img src="${esc(WEJ.thumb(v.id))}" alt="" loading="lazy"><span>${esc(v.title)}</span></button>`).join('');
-    $('more').hidden = cut.length === hit.length; $('more').textContent = `Show all ${hit.length} videos`;
+  function choose(cat) {
+    $('cats').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.textContent === cat));
+    $('playlist').innerHTML = (cat === 'All' && list ? '<button class="vid" type="button" data-id="latest"><i></i><span>Newest uploads from YouTube</span></button>' : '')
+      + vids.filter(v => cat === 'All' || v.category === cat).map(v => `<button class="vid" type="button" data-id="${esc(v.id)}"><img src="${esc(WEJ.thumb(v.id))}" alt="" loading="lazy"><span>${esc(v.title)}</span></button>`).join('');
+    $('playlist').scrollTop = 0; mark();
   }
-  $('cats').onclick = e => { if (e.target.matches('button')) { cat = e.target.textContent; all = false; grid(); } };
-  $('grid').onclick = e => { const b = e.target.closest('.vid'); if (b) play(vids.find(v => v.id === b.dataset.id)); };
-  $('more').onclick = () => { all = true; grid(); };
-  grid();
+  $('cats').innerHTML = cats.map(k => `<button type="button">${esc(k)}</button>`).join('');
+  $('cats').onclick = e => { if (e.target.matches('button')) choose(e.target.textContent); };
+  $('playlist').onclick = e => { const b = e.target.closest('.vid'); if (b) play(b.dataset.id); };
+  choose('All');
 }
