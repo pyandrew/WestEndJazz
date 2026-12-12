@@ -9,6 +9,7 @@
   // Contact details
   document.querySelectorAll('[data-phone]').forEach(a => { a.textContent = c.phone || ''; a.href = tel; });
   document.querySelectorAll('[data-email]').forEach(a => { a.textContent = c.email || ''; a.href = 'mailto:' + (c.email || ''); });
+  document.querySelector('.mail').hidden = !c.email;
   $('policy').textContent = c.policy || '';
   $('copy').textContent = `© ${today.slice(0, 4)} West End Jazz`;
   $('channel').href = $('yt').href = link(c.youtubeChannel) || 'https://www.youtube.com/';
