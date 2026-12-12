@@ -204,14 +204,17 @@ window.SITE_DATA = {
       "id": "tv1",
       "kind": "tv",
       "title": "West End Jazz",
-      "station": "YourTV on Cogeco, Channel 700",
-      "area": "Milton and Halton Hills",
+      "station": "YourTV on Cogeco",
+      "area": "Milton and Halton Hills: cable channel 700, Epico channel 100",
       "repeat": "weekly",
-      "day": "",
       "date": "",
       "time": "22:00",
-      "link": "https://yourtv.tv/milton",
-      "note": ""
+      "link": "https://yourtv.tv/milton/schedule",
+      "note": "Also on weekdays at 11:00 AM, and at other times through the week. Times can change, so check the schedule.",
+      "days": [
+        "Friday",
+        "Sunday"
+      ]
     },
     {
       "id": "fm1",
@@ -220,11 +223,11 @@ window.SITE_DATA = {
       "station": "JAZZ.FM91",
       "area": "91.1 FM, or online at jazz.fm",
       "repeat": "weekly",
-      "day": "",
       "date": "",
       "time": "",
       "link": "https://jazz.fm",
-      "note": ""
+      "note": "",
+      "days": []
     }
   ],
   "featuredVideo": "4Q9aAv3XdC4",

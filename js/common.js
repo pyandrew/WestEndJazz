@@ -65,13 +65,23 @@ const WEJ = (() => {
     return tidy(d);
   }
 
+  const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+  // Days a weekly broadcast airs, in week order. Older saved files have a single "day".
+  const airdays = b => DAYS.filter(d => (Array.isArray(b.days) ? b.days : [b.day]).includes(d));
+  function daytext(b) {
+    const d = airdays(b);
+    if (d.length === 7) return 'Every day';
+    if (d.join() === DAYS.slice(0, 5).join()) return 'Weekdays';
+    const s = d.map(x => x + 's');
+    return s.length < 2 ? s.join('') : s.slice(0, -1).join(', ') + ' and ' + s.at(-1);
+  }
   function airtime(b) {
-    const when = b.repeat === 'once' ? date(b.date, { weekday: 'long', month: 'long', day: 'numeric' }) : b.day ? `${b.day}s` : '';
+    const when = b.repeat === 'once' ? date(b.date, { weekday: 'long', month: 'long', day: 'numeric' }) : daytext(b);
     if (when && b.time) return `${when}, ${time(b.time)}`;
     if (when) return `${when}, time to be confirmed`;
     if (b.time) return `${time(b.time)}, day to be confirmed`;
     return 'Day and time to be confirmed';
   }
   const STATUS = { sale: 'Tickets on sale', soon: 'Tickets coming soon', soldout: 'Sold out', cancelled: 'Cancelled', hidden: 'Hidden from the website' };
-  return { esc, clone, link, image, today, date, time, youtube, playlist, instagram, thumb, published, draft, save, discard, toFile, fromFile, airtime, STATUS };
+  return { esc, clone, link, image, today, date, time, youtube, playlist, instagram, thumb, published, draft, save, discard, toFile, fromFile, airtime, airdays, DAYS, STATUS };
 })();

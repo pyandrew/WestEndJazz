@@ -5,7 +5,6 @@
   const uid = () => 'x' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
   const today = WEJ.today(), thisYear = +today.slice(0, 4);
   const TABS = { events: 'Shows', videos: 'Videos', photos: 'Photos', broadcasts: 'Radio and TV', contact: 'Contact details', publish: 'Publish' };
-  const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
   const opts = (o, v) => Object.entries(o).map(([k, t]) => `<option value="${esc(k)}"${k === String(v ?? '') ? ' selected' : ''}>${esc(t)}</option>`).join('');
   const field = (name, label, control, w = '', help = '') => `<label class="f ${w}" data-f="${name}"><span>${label}</span>${control}${help ? `<small>${help}</small>` : ''}</label>`;
   const input = (name, v, type = 'text', more = '') => `<input name="${name}" type="${type}" value="${esc(v ?? '')}" ${more}>`;
@@ -164,17 +163,17 @@
       openForm(isNew ? 'Add a broadcast' : 'Edit broadcast',
         field('kind', 'Where', `<select name="kind">${opts({ radio: 'Radio', tv: 'TV' }, b.kind)}</select>`, 'w3') + field('station', 'Station', input('station', b.station), 'w3')
         + field('title', 'Program name', input('title', b.title)) + field('repeat', 'How often', `<select name="repeat">${opts({ weekly: 'Every week', once: 'One date only' }, b.repeat)}</select>`, 'w2')
-        + field('day', 'Day', `<select name="day">${opts({ '': 'Not confirmed yet', ...Object.fromEntries(DAYS.map(d => [d, d])) }, b.day)}</select>`, 'w2') + field('date', 'Date', input('date', b.date, 'date'), 'w2')
-        + field('time', 'Time', input('time', b.time, 'time'), 'w2') + field('area', 'Area or channel', input('area', b.area)) + field('note', 'Note', input('note', b.note), '', 'For example: This month, our tribute to Peggy Lee.') + field('link', 'Station website', input('link', b.link, 'url')),
+        + `<fieldset class="f" data-f="days"><legend>Days</legend>${WEJ.DAYS.map(d => `<label><input type="checkbox" name="days" value="${d}"${WEJ.airdays(b).includes(d) ? ' checked' : ''}>${d}</label>`).join('')}<small>Tick every day it airs. Leave them all empty if it isn’t confirmed yet.</small></fieldset>` + field('date', 'Date', input('date', b.date, 'date'), 'w2')
+        + field('time', 'Time', input('time', b.time, 'time'), 'w2') + field('area', 'Area or channel', input('area', b.area)) + field('note', 'Note', input('note', b.note), '', 'For example: This month, our tribute to Peggy Lee.') + field('link', 'Station link', input('link', b.link, 'url'), '', 'For TV, link to the station’s schedule page. For radio, link to where people can listen.'),
         v => {
           const bad = {};
           if (!v.station.trim()) bad.station = 'Please enter the station.';
           if (v.repeat === 'once' && !v.date) bad.date = 'Please choose a date.';
           if (v.link.trim() && !link(v.link)) bad.link = 'The link should start with https://';
           if (Object.keys(bad).length) return bad;
-          return !commit(isNew ? 'Broadcast added.' : 'Broadcast saved.', () => put('broadcasts', { ...b, ...v, title: v.title.trim() || 'West End Jazz' }));
+          return !commit(isNew ? 'Broadcast added.' : 'Broadcast saved.', () => put('broadcasts', { ...b, ...v, day: undefined, days: [...$('form').querySelectorAll('[name=days]:checked')].map(x => x.value), title: v.title.trim() || 'West End Jazz' }));
         });
-      const rep = $('form').elements.repeat, sync = () => { $('form').querySelector('[data-f=day]').hidden = rep.value === 'once'; $('form').querySelector('[data-f=date]').hidden = rep.value !== 'once'; };
+      const rep = $('form').elements.repeat, sync = () => { $('form').querySelector('[data-f=days]').hidden = rep.value === 'once'; $('form').querySelector('[data-f=date]').hidden = rep.value !== 'once'; };
       rep.onchange = sync; sync();
     }
   };
@@ -182,7 +181,7 @@
     events: () => ({ id: uid(), title: '', date: '', doors: '16:00', dinner: '17:00', show: '18:00', status: 'soon', prices: [], image: '', venue: data.contact.venue || '', address: data.contact.address || '', parking: data.contact.parking || '' }),
     photos: () => ({ id: uid(), image: '', post: '', caption: '' }),
     videos: () => ({ id: '', title: '', category: '' }),
-    broadcasts: () => ({ id: uid(), kind: 'radio', station: '', title: 'West End Jazz', repeat: 'weekly', day: '', date: '', time: '' })
+    broadcasts: () => ({ id: uid(), kind: 'radio', station: '', title: 'West End Jazz', repeat: 'weekly', days: [], date: '', time: '' })
   };
 
   document.addEventListener('click', e => {

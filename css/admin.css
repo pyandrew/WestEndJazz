@@ -16,6 +16,7 @@ form#form{padding:28px 28px 0}
 #form h2{font-size:38px;grid-column:1/-1}
 .f{grid-column:span 6;display:block}.f.w3{grid-column:span 3}.f.w2{grid-column:span 2}
 .f>span{display:block;font-weight:700;margin-bottom:6px}.f small{display:block;font-size:15px;color:var(--mute);margin-top:5px}
+fieldset{border:0;margin:0;padding:0}legend{font-weight:700;margin-bottom:10px;padding:0}fieldset label{display:inline-flex;align-items:center;min-height:44px;margin-right:24px}
 input,select,textarea{width:100%;min-height:50px;font:400 18px/1.4 var(--f);padding:10px 12px;border:2px solid #77706c;border-radius:0;background:#fff;color:var(--ink)}
 input[type=checkbox]{width:26px;min-height:26px;height:26px;margin:0 12px 0 0;vertical-align:middle;accent-color:var(--red)}
 textarea{min-height:104px;resize:vertical}
