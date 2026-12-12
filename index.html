@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>West End Jazz: Oakville's premier dinner theatre</title>
+<meta name="description" content="Dinner and live jazz in Oakville, Ontario. Upcoming shows, concert videos, and when to catch West End Jazz on radio and TV.">
+<!-- Preview copy: remove this line when the site goes live. -->
+<meta name="robots" content="noindex">
+<link rel="icon" href="images/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..900&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div id="notice" class="notice" hidden></div>
+<header>
+  <a class="logo" href="#top">West End <b>Jazz</b></a>
+  <nav aria-label="Main"><a href="#shows">Shows</a><a href="#onair">Radio and TV</a><a href="#videos">Videos</a><a href="#photos">Photos</a><a href="#visit">Visit</a></nav>
+  <a class="call" data-phone></a>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="pitch">
+      <h1>Oakville’s premier dinner theatre</h1>
+      <p>All-time favourite songs made famous by jazz giants, reinterpreted live by contemporary performers. Dinner first, then the band.</p>
+      <div id="next"></div>
+    </div>
+    <img src="images/bandstand.jpg" width="1280" height="720" alt="A big band with two drummers on stage, seen from the dinner tables">
+  </section>
+
+  <section class="band" id="shows">
+    <div class="head"><h2>Shows</h2><div id="years" class="chips" role="group" aria-label="Choose a year"></div></div>
+    <div id="list"></div>
+  </section>
+
+  <section class="band sky" id="onair">
+    <div class="head"><h2>On the radio and TV</h2></div>
+    <div id="air"></div>
+  </section>
+
+  <section class="band dark" id="videos">
+    <div class="head"><h2>Watch past concerts</h2><a class="btn line" id="channel" target="_blank" rel="noopener">Our YouTube channel</a></div>
+    <div class="stage">
+      <div id="player"></div>
+      <div><p id="now"></p><button class="btn line" id="latest" type="button">Play latest from YouTube</button></div>
+    </div>
+    <div id="cats" class="chips" role="group" aria-label="Choose a kind of video"></div>
+    <div id="grid"></div>
+    <button class="btn line" id="more" type="button">Show all videos</button>
+  </section>
+
+  <section class="band sun" id="photos">
+    <div class="head"><h2>Photos</h2><a class="btn" data-instagram target="_blank" rel="noopener">Follow us on Instagram</a></div>
+    <div id="wall"></div>
+  </section>
+
+  <section class="band" id="visit">
+    <div class="head"><h2>Reserve and visit</h2></div>
+    <div class="cols">
+      <div><h3>Reservations</h3><p class="big"><a data-phone></a></p><p><a data-email></a></p><p id="policy" class="small"></p></div>
+      <div><h3 id="venue"></h3><p id="address"></p><p><a class="btn" id="map" target="_blank" rel="noopener">Get directions</a></p></div>
+      <div><h3>Support the series</h3><p>Donations help keep live jazz on stage in Oakville.</p>
+        <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_blank"><input type="hidden" name="cmd" value="_s-xclick"><input type="hidden" name="hosted_button_id" value="5PWN7KMANPQCN"><button class="btn line">Donate with PayPal</button></form></div>
+    </div>
+  </section>
+</main>
+<footer><span class="logo">West End <b>Jazz</b></span><span id="copy"></span><a data-instagram target="_blank" rel="noopener">Instagram</a><a id="yt" target="_blank" rel="noopener">YouTube</a><a href="admin.html">Edit this site</a></footer>
+<!-- The changing number makes browsers fetch the newest file after an upload. -->
+<script>document.write('<script src="data/site-data.js?' + Date.now() + '"><\/script>')</script>
+<script src="js/common.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>
