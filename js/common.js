@@ -41,7 +41,10 @@ const WEJ = (() => {
 
   function tidy(d) {
     d = d && typeof d === 'object' ? d : {};
-    return { ...d, contact: d.contact || {}, events: Array.isArray(d.events) ? d.events : [], broadcasts: Array.isArray(d.broadcasts) ? d.broadcasts : [], videos: Array.isArray(d.videos) ? d.videos : [], photos: Array.isArray(d.photos) ? d.photos : [] };
+    const c = d.contact || {};
+    // Shows saved before venues moved onto each show use the usual venue.
+    const events = (Array.isArray(d.events) ? d.events : []).map(e => (e.venue === undefined ? { ...e, venue: c.venue || '', address: c.address || '', parking: c.parking || '' } : e));
+    return { ...d, contact: c, events, broadcasts: Array.isArray(d.broadcasts) ? d.broadcasts : [], videos: Array.isArray(d.videos) ? d.videos : [], photos: Array.isArray(d.photos) ? d.photos : [] };
   }
   const published = () => tidy(clone(window.SITE_DATA || {}));
   function draft() {

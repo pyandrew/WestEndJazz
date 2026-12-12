@@ -44,6 +44,8 @@ nav a{text-decoration:none;font-weight:600;padding:10px 12px;white-space:nowrap}
 .when{font-stretch:75%;line-height:1}.when b{display:block;font-size:76px;font-weight:850;color:var(--red);letter-spacing:-.02em}.when span{font-size:23px;font-weight:700}
 .show>img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:50% 25%;background:var(--rule)}
 .show h3{font-size:34px;margin-bottom:8px}.show p{margin-bottom:8px;white-space:pre-line}
+.show .where{white-space:normal;margin-top:14px}
+.bare .info{grid-column:span 2}
 .act{display:flex;flex-direction:column;gap:8px;width:210px}.act strong{font-size:17px}
 .tag{display:inline-block;background:var(--sun);color:var(--ink);font-size:15px;font-weight:700;padding:2px 10px;margin-bottom:8px}
 .past .when b{color:var(--mute)}
@@ -89,7 +91,7 @@ figcaption{font-weight:600;font-size:17px;line-height:1.35;padding-top:8px}
 footer{background:var(--red);color:#fff;display:flex;flex-wrap:wrap;gap:14px 32px;align-items:center;padding:28px max(4vw,16px)}
 footer .logo b{color:inherit}footer a{padding:10px 0}#copy{margin-right:auto}
 
-@media(max-width:1050px){.show{grid-template-columns:110px minmax(0,1fr) auto}.show>img{display:none}}
+@media(max-width:1050px){.show{grid-template-columns:110px minmax(0,1fr) auto}.show>img{display:none}.bare .info{grid-column:auto}}
 @media(max-width:860px){
   #wall figure,#wall figure:nth-child(n){grid-column:span 6!important}#wall figure:first-child,#wall figure.post{grid-column:span 12!important}#wall img{height:auto;aspect-ratio:4/3}
   header{flex-wrap:wrap;gap:0 16px;padding-block:8px}.call{margin-left:auto}

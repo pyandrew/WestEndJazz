@@ -9,8 +9,7 @@
   // Contact details
   document.querySelectorAll('[data-phone]').forEach(a => { a.textContent = c.phone || ''; a.href = tel; });
   document.querySelectorAll('[data-email]').forEach(a => { a.textContent = c.email || ''; a.href = 'mailto:' + (c.email || ''); });
-  $('venue').textContent = c.venue || ''; $('address').textContent = c.address || ''; $('policy').textContent = c.policy || '';
-  $('map').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(`${c.venue || ''}, ${c.address || ''}`);
+  $('policy').textContent = c.policy || '';
   $('copy').textContent = `© ${today.slice(0, 4)} West End Jazz`;
   $('channel').href = $('yt').href = link(c.youtubeChannel) || 'https://www.youtube.com/';
   document.querySelectorAll('[data-instagram]').forEach(a => { a.hidden = !link(c.instagram); a.href = link(c.instagram) || '#'; });
@@ -23,28 +22,35 @@
 
   // Shows
   const times = e => [['Doors', e.doors], ['Dinner', e.dinner], ['Show', e.show]].filter(t => t[1]).map(t => `${t[0]} ${time(t[1])}`.replace(/ /g, '\u00a0')).join(' · ');
+  const place = e => [e.venue, e.address].filter(Boolean).join(', ');
+  const directions = e => (place(e) && !isPast(e) && e.status !== 'cancelled' ? `<a class="btn line" href="https://www.google.com/maps/dir/?api=1&amp;destination=${encodeURIComponent(place(e))}" target="_blank" rel="noopener" aria-label="Get directions to ${esc(e.venue || e.address)}">Get directions</a>` : '');
+  function where(e) {
+    if (!place(e)) return isPast(e) ? '' : '<p class="where">Venue to be announced</p>';
+    return `<p class="where"><strong>${esc(e.venue || e.address)}</strong>${e.venue && e.address ? `<br>${esc(e.address)}` : ''}${e.parking && !isPast(e) ? `<br>${esc(e.parking)}` : ''}</p>`;
+  }
   function action(e) {
     if (isPast(e)) return '';
     if (e.status === 'cancelled' || e.status === 'soldout') return `<strong>${WEJ.STATUS[e.status]}</strong>`;
     if (e.status === 'sale' && link(e.ticketUrl)) return `<a class="btn" href="${esc(link(e.ticketUrl))}" target="_blank" rel="noopener">Get tickets</a>`;
-    return `<strong>${WEJ.STATUS[e.status] || ''}</strong><a class="btn line" href="${esc(tel)}">Call to reserve</a>`;
+    return `<strong>${WEJ.STATUS[e.status] || ''}</strong><a class="btn" href="${esc(tel)}">Call to reserve</a>`;
   }
   function row(e) {
     const prices = (e.prices || []).filter(p => p.label || p.price), more = prices.length || e.menu;
-    return `<article class="show${isPast(e) ? ' past' : ''}">
+    return `<article class="show${isPast(e) ? ' past' : ''}${image(e.image) ? '' : ' bare'}">
       <div class="when"><b>${+e.date.slice(8)}</b><span>${esc(date(e.date, { month: 'long' }))}<br>${esc(date(e.date, { weekday: 'long' }))}</span></div>
-      ${image(e.image) ? `<img src="${esc(image(e.image))}" alt="" loading="lazy">` : '<i></i>'}
-      <div>${e.sample ? '<span class="tag">Sample</span>' : ''}<h3>${esc(e.title)}</h3>
+      ${image(e.image) ? `<img src="${esc(image(e.image))}" alt="" loading="lazy">` : ''}
+      <div class="info">${e.sample ? '<span class="tag">Sample</span>' : ''}<h3>${esc(e.title)}</h3>
         ${e.performers ? `<p><strong>${esc(e.performers)}</strong></p>` : ''}${e.description ? `<p>${esc(e.description)}</p>` : ''}
         ${times(e) ? `<p>${times(e)}</p>` : ''}
+        ${where(e)}
         ${more ? `<details><summary>${[prices.length && 'Prices', e.menu && 'Menu'].filter(Boolean).join(' and ').replace('and M', 'and m')}</summary>
           ${prices.length ? `<ul>${prices.map(p => `<li><span>${esc(p.label)}</span><b>${esc(p.price)}</b></li>`).join('')}</ul><p class="small">Prices do not include HST and gratuity.</p>` : ''}
           ${e.menu ? `<p>${esc(e.menu)}</p>` : ''}</details>` : ''}
-      </div><div class="act">${action(e)}</div></article>`;
+      </div><div class="act">${action(e)}${directions(e)}</div></article>`;
   }
   const next = shows.find(e => !isPast(e) && e.status !== 'cancelled');
   $('next').innerHTML = next
-    ? `${next.sample ? '<span class="tag">Sample</span>' : ''}<p>Next show: <strong>${esc(date(next.date))}</strong></p><h2>${esc(next.title)}</h2><p>${times(next)}</p>${next.status === 'sale' || next.status === 'soldout' ? action(next) : `<a class="btn" href="${esc(tel)}">Call to reserve</a>`} <a class="btn line" href="#shows">See all shows</a>`
+    ? `${next.sample ? '<span class="tag">Sample</span>' : ''}<p>Next show: <strong>${esc(date(next.date))}</strong></p><h2>${esc(next.title)}</h2><p>${times(next)}</p>${next.venue ? `<p>${esc(next.venue)}</p>` : ''}${next.status === 'sale' || next.status === 'soldout' ? action(next) : `<a class="btn" href="${esc(tel)}">Call to reserve</a>`} <a class="btn line" href="#shows">See all shows</a>`
     : `<h2>New season coming soon</h2><p>Call us to hear about the next show.</p><a class="btn" href="${esc(tel)}">${esc(c.phone)}</a>`;
 
   const years = [...new Set(shows.map(e => e.date.slice(0, 4)))].sort().reverse();

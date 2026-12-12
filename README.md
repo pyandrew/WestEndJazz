@@ -22,7 +22,7 @@ The editor cannot change the live site by itself. Only someone with the web host
 
 - Replace or remove the sample 2027 shows (editor, Shows, Remove all samples).
 - Fill in the TV day, and the radio day and time.
-- Confirm the venue name. The old site says "Convention Centre"; the ticket forms say "Conference Centre".
+- Confirm the venue name, and the parking note shown on each show. The old site says "Convention Centre"; the ticket forms say "Conference Centre".
 - Remove the `noindex` line from `index.html` so search engines can find the site.
 - The old site's StatCounter visitor tracking has not been carried over.
 

@@ -32,7 +32,7 @@
       return `<div class="head"><h2>Shows</h2><button class="btn" data-do="add">Add a show</button></div>
         ${data.events.some(e => e.sample) ? '<p>Shows marked “Sample” are examples. Edit one to make it real, or <button class="btn line" data-do="samples">Remove all samples</button></p>' : ''}
         ${years.map(y => `<h3 class="y">${y}</h3>` + (data.events.filter(e => (e.date || '').startsWith(y)).sort((a, b) => a.date.localeCompare(b.date)).map(e => `<div class="item">${image(e.image) ? `<img src="${esc(image(e.image))}" alt="">` : '<i></i>'}
-          <div><b>${esc(e.title)}</b>${esc(date(e.date))}<br>${esc(e.date < today ? 'Past show' : WEJ.STATUS[e.status] || '')}${e.sample ? '<br><span class="tag">Sample</span>' : ''}</div>
+          <div><b>${esc(e.title)}</b>${esc(date(e.date))}${e.venue ? `<br>${esc(e.venue)}` : ''}<br>${esc(e.date < today ? 'Past show' : WEJ.STATUS[e.status] || '')}${e.sample ? '<br><span class="tag">Sample</span>' : ''}</div>
           <div class="acts"><button class="btn line" data-do="edit" data-id="${esc(e.id)}">Edit</button><button class="btn line" data-do="copy" data-id="${esc(e.id)}">Copy to new date</button><button class="btn line" data-do="del" data-id="${esc(e.id)}">Delete</button></div></div>`).join('') || '<p>No shows yet.</p>')).join('')}`;
     },
     videos: () => `<div class="head"><h2>Videos</h2><button class="btn" data-do="add">Add a video</button></div><p>Upload to YouTube as usual, then add the link here. Videos appear on the website in this order.</p>
@@ -46,7 +46,7 @@
     contact() {
       const c = data.contact;
       return `<div class="head"><h2>Contact details</h2></div><form class="plain" id="contact" novalidate>${field('phone', 'Phone', input('phone', c.phone, 'tel'), 'w3')}${field('email', 'Email', input('email', c.email, 'email'), 'w3')}
-        ${field('venue', 'Venue name', input('venue', c.venue))}${field('address', 'Venue address', input('address', c.address))}${field('policy', 'Ticket policy', area('policy', c.policy))}
+        ${field('venue', 'Usual venue', input('venue', c.venue), '', 'These three are filled in when you add a new show. Changing them here doesn’t change shows you’ve already added.')}${field('address', 'Usual venue address', input('address', c.address))}${field('parking', 'Usual venue parking', input('parking', c.parking))}${field('policy', 'Ticket policy', area('policy', c.policy))}
         ${field('instagram', 'Instagram page link', input('instagram', c.instagram, 'url'))}${field('youtubeChannel', 'YouTube channel link', input('youtubeChannel', c.youtubeChannel, 'url'))}${field('youtubePlaylist', 'YouTube playlist for “Newest uploads”', input('youtubePlaylist', c.youtubePlaylist), '', 'This plays your newest uploads automatically. To show jazz only, make a jazz playlist on YouTube and paste its link here.')}
         <div class="f"><button class="btn">Save contact details</button></div></form>`;
     },
@@ -88,6 +88,9 @@
     return cv.toDataURL('image/jpeg', .78);
   }
 
+  // Every venue used so far, starting with the usual one.
+  const places = () => new Map([...data.events, data.contact].filter(p => p.venue).map(p => [p.venue, p]));
+
   const forms = {
     events(e, isNew) {
       let photo = e.image || '';
@@ -95,6 +98,8 @@
       openForm(isNew ? 'Add a show' : 'Edit show',
         field('title', 'Name of the show', input('title', e.title)) + field('date', 'Date', input('date', e.date, 'date'), 'w3') + field('status', 'Tickets', `<select name="status">${opts(WEJ.STATUS, e.status)}</select>`, 'w3')
         + field('doors', 'Doors open', input('doors', e.doors, 'time'), 'w2') + field('dinner', 'Dinner', input('dinner', e.dinner, 'time'), 'w2') + field('show', 'Show starts', input('show', e.show, 'time'), 'w2')
+        + field('venue', 'Venue', input('venue', e.venue, 'text', 'list="venues"') + `<datalist id="venues">${[...places().keys()].map(p => `<option value="${esc(p)}">`).join('')}</datalist>`, '', 'Pick a venue you’ve used before and the address and parking fill in for you.')
+        + field('address', 'Venue address', input('address', e.address), '', 'Used for the Get directions button.') + field('parking', 'Parking', input('parking', e.parking), '', 'For example: Parking is available at the venue.')
         + field('performers', 'Performers', input('performers', e.performers)) + field('description', 'About the show', area('description', e.description))
         + field('ticketUrl', 'Ticket link', input('ticketUrl', e.ticketUrl, 'url', 'placeholder="https://form.jotform.com/…"'), '', 'Paste your JotForm link. Leave it empty to show “Call to reserve”.')
         + field('prices', 'Prices', area('prices', prices), '', 'One per line, like this: Dinner and show: $80') + field('menu', 'Dinner menu', area('menu', e.menu))
@@ -111,6 +116,9 @@
         });
       const pic = () => { $('photo').innerHTML = image(photo) ? `<img src="${esc(image(photo))}" alt="Photo for this show" style="width:220px;margin-bottom:10px"><button class="btn line" type="button">Remove photo</button>` : ''; const b = $('photo').querySelector('button'); if (b) b.onclick = () => { photo = ''; $('form').elements.photo.value = ''; pic(); }; };
       pic();
+      $('form').elements.venue.onchange = x => { const p = places().get(x.target.value.trim()), f = $('form').elements;
+        // Fill in a known venue; for a new one, clear details left over from another venue but keep anything typed by hand.
+        if (p || [...places().values()].some(k => k.address === f.address.value)) { f.address.value = p?.address || ''; f.parking.value = p?.parking || ''; } };
       $('form').elements.photo.onchange = async x => { const f = x.target.files[0]; if (!f) return; try { photo = await shrink(f); pic(); } catch { x.target.value = ''; toast('That file could not be opened as a photo. Try a JPG or PNG.'); } };
     },
     photos(p, isNew) {
@@ -171,7 +179,7 @@
     }
   };
   const blank = {
-    events: () => ({ id: uid(), title: '', date: '', doors: '16:00', dinner: '17:00', show: '18:00', status: 'soon', prices: [], image: '' }),
+    events: () => ({ id: uid(), title: '', date: '', doors: '16:00', dinner: '17:00', show: '18:00', status: 'soon', prices: [], image: '', venue: data.contact.venue || '', address: data.contact.address || '', parking: data.contact.parking || '' }),
     photos: () => ({ id: uid(), image: '', post: '', caption: '' }),
     videos: () => ({ id: '', title: '', category: '' }),
     broadcasts: () => ({ id: uid(), kind: 'radio', station: '', title: 'West End Jazz', repeat: 'weekly', day: '', date: '', time: '' })
