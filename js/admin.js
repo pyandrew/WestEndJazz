@@ -98,7 +98,7 @@
         field('title', 'Name of the show', input('title', e.title)) + field('date', 'Date', input('date', e.date, 'date'), 'w3') + field('status', 'Tickets', `<select name="status">${opts(WEJ.STATUS, e.status)}</select>`, 'w3')
         + field('doors', 'Doors open', input('doors', e.doors, 'time'), 'w2') + field('dinner', 'Dinner', input('dinner', e.dinner, 'time'), 'w2') + field('show', 'Show starts', input('show', e.show, 'time'), 'w2')
         + field('venue', 'Venue', input('venue', e.venue, 'text', 'list="venues"') + `<datalist id="venues">${[...places().keys()].map(p => `<option value="${esc(p)}">`).join('')}</datalist>`, '', 'Pick a venue you’ve used before and the address and parking fill in for you.')
-        + field('address', 'Venue address', input('address', e.address), '', 'Used for the Get directions button.') + field('parking', 'Parking', input('parking', e.parking), '', 'For example: Parking is available at the venue.')
+        + field('address', 'Venue address', input('address', e.address), '', 'Used for the Get directions button.') + field('parking', 'Parking', input('parking', e.parking), '', 'For example: Free on-site parking.')
         + field('performers', 'Performers', input('performers', e.performers)) + field('description', 'About the show', area('description', e.description))
         + field('ticketUrl', 'Ticket link', input('ticketUrl', e.ticketUrl, 'url', 'placeholder="https://form.jotform.com/…"'), '', 'Paste your JotForm link. Leave it empty to show “Call to reserve”.')
         + field('prices', 'Prices', area('prices', prices), '', 'One per line, like this: Dinner and show: $80') + field('menu', 'Dinner menu', area('menu', e.menu))

@@ -3,13 +3,13 @@ window.SITE_DATA = {
   "contact": {
     "phone": "905-339-3486",
     "email": "editor@ic.ca",
-    "venue": "Oakville Conference Centre",
+    "venue": "Oakville Conference & Banquet Centre",
     "address": "2515 Wyecroft Rd, Oakville, Ontario",
     "youtubeChannel": "https://www.youtube.com/@xpandnet",
     "youtubePlaylist": "UUfXA6LoXmxGLFxJBGhlQkqw",
     "policy": "West End Jazz reserves the right to alter the program without notice. Tickets are not refundable but, subject to availability, can be exchanged for another event.",
     "instagram": "https://www.instagram.com/westendjazz/",
-    "parking": "Parking is available at the venue."
+    "parking": "Free on-site parking."
   },
   "events": [
     {
@@ -27,9 +27,9 @@ window.SITE_DATA = {
       "ticketUrl": "",
       "prices": [],
       "sample": true,
-      "venue": "Oakville Conference Centre",
+      "venue": "Oakville Conference & Banquet Centre",
       "address": "2515 Wyecroft Rd, Oakville, Ontario",
-      "parking": "Parking is available at the venue."
+      "parking": "Free on-site parking."
     },
     {
       "id": "s27-2",
@@ -46,9 +46,9 @@ window.SITE_DATA = {
       "ticketUrl": "",
       "prices": [],
       "sample": true,
-      "venue": "Oakville Conference Centre",
+      "venue": "Oakville Conference & Banquet Centre",
       "address": "2515 Wyecroft Rd, Oakville, Ontario",
-      "parking": "Parking is available at the venue."
+      "parking": "Free on-site parking."
     },
     {
       "id": "s27-3",
@@ -65,9 +65,9 @@ window.SITE_DATA = {
       "ticketUrl": "",
       "prices": [],
       "sample": true,
-      "venue": "Oakville Conference Centre",
+      "venue": "Oakville Conference & Banquet Centre",
       "address": "2515 Wyecroft Rd, Oakville, Ontario",
-      "parking": "Parking is available at the venue."
+      "parking": "Free on-site parking."
     },
     {
       "id": "s27-4",
@@ -84,9 +84,9 @@ window.SITE_DATA = {
       "ticketUrl": "",
       "prices": [],
       "sample": true,
-      "venue": "Oakville Conference Centre",
+      "venue": "Oakville Conference & Banquet Centre",
       "address": "2515 Wyecroft Rd, Oakville, Ontario",
-      "parking": "Parking is available at the venue."
+      "parking": "Free on-site parking."
     },
     {
       "id": "s27-5",
@@ -103,9 +103,9 @@ window.SITE_DATA = {
       "ticketUrl": "",
       "prices": [],
       "sample": true,
-      "venue": "Oakville Conference Centre",
+      "venue": "Oakville Conference & Banquet Centre",
       "address": "2515 Wyecroft Rd, Oakville, Ontario",
-      "parking": "Parking is available at the venue."
+      "parking": "Free on-site parking."
     },
     {
       "id": "e26-3",
@@ -139,9 +139,9 @@ window.SITE_DATA = {
         }
       ],
       "sample": false,
-      "venue": "Oakville Conference Centre",
+      "venue": "Oakville Conference & Banquet Centre",
       "address": "2515 Wyecroft Rd, Oakville, Ontario",
-      "parking": "Parking is available at the venue."
+      "parking": "Free on-site parking."
     },
     {
       "id": "e26-2",
@@ -175,9 +175,9 @@ window.SITE_DATA = {
         }
       ],
       "sample": false,
-      "venue": "Oakville Conference Centre",
+      "venue": "Oakville Conference & Banquet Centre",
       "address": "2515 Wyecroft Rd, Oakville, Ontario",
-      "parking": "Parking is available at the venue."
+      "parking": "Free on-site parking."
     },
     {
       "id": "e26-1",
