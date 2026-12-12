@@ -2,14 +2,6 @@
 
 A plain HTML, CSS and JavaScript site. There is no build step, no database and no GitHub Actions, so it runs on any web host. The optional sign-in and one-click publishing need PHP, which has not been confirmed for the current host at xpand.net.
 
-## See it on this computer
-
-```bash
-python3 -m http.server 8090 --bind 127.0.0.1
-```
-
-Then open http://localhost:8090 for the site and http://localhost:8090/admin.html for the editor. Opening `index.html` directly also works, but videos then open on YouTube instead of playing on the page.
-
 ## Updating the site
 
 1. Open `admin.html` (bookmark it; the public pages don't link to it) and sign in.
