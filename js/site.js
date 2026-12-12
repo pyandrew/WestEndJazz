@@ -68,8 +68,9 @@
   const years = [...new Set(shows.map(e => e.date.slice(0, 4)))].sort().reverse();
   function showYear(y) {
     $('years').innerHTML = years.map(v => `<button type="button" aria-pressed="${v === y}">${v}</button>`).join('');
-    const all = shows.filter(e => e.date.startsWith(y)), past = all.filter(isPast).reverse();
-    $('list').innerHTML = [...all.filter(e => !isPast(e)), ...past].map(row).join('') || '<p class="empty">New dates will be posted here soon.</p>';
+    // Calendar order. Partway through a year, upcoming shows come first and finished ones follow under their own heading.
+    const all = shows.filter(e => e.date.startsWith(y)), past = all.filter(isPast), coming = all.filter(e => !isPast(e));
+    $('list').innerHTML = [...coming.map(row), past.length && coming.length ? '<h3 class="earlier">Earlier This Year</h3>' : '', ...past.map(row)].join('') || '<p class="empty">New dates will be posted here soon.</p>';
   }
   $('years').onclick = e => { if (e.target.matches('button')) showYear(e.target.textContent); };
   showYear(next ? next.date.slice(0, 4) : years[0] || '');
