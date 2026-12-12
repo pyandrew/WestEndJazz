@@ -97,7 +97,7 @@ if ($action === 'setup') {
   $code = setup_code();
   if ($code === '') fail('First add a setup code on the web host. The README explains how.', 403);
   count_try();
-  if (!hash_equals($code, trim((string) ($in->code ?? '')))) fail('That setup code isn’t right.', 401);
+  if (!is_string($in->code ?? null) || !hash_equals($code, trim($in->code))) fail('That setup code isn’t right.', 401);
   sign_in(new_password($in->password ?? ''));
   count_try(true);
   reply(['ok' => true]);

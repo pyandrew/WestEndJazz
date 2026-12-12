@@ -22,7 +22,9 @@ On a host without PHP, the editor has no sign-in. Publish then saves a `site-dat
 
 ## Set up the admin panel
 
-**Not tested on PHP yet.** The editor screens were tested against a stand-in server; `api.php` itself has never been run. Test it before relying on it.
+Tested on PHP 8.5 on a local computer, not yet on the real web host.
+
+To find out whether the host runs PHP, upload only `php-check.php`, open it in a browser, and delete it afterwards. "Yes, this will work" means it's ready. If the page says No, or shows code or downloads a file, the host doesn't run PHP.
 
 The web host needs PHP 7.3 or newer and https.
 
@@ -50,5 +52,6 @@ Forgot the password? Delete `private/password.php` on the host and repeat step 4
 - `admin.html`, `js/admin.js`, `css/admin.css`: the editor
 - `js/common.js`: shared by both
 - `api.php`, `private/`: sign-in, publishing, password and backups
+- `php-check.php`: one-file test of whether the web host runs PHP. Delete it from the host after using it
 - `images/`: stills from West End Jazz's own YouTube videos, and the gala picture from the old site, plus the new logo (footer) and tab icon
 - `logo-ideas/`: three new logo sketches to compare. Not linked from the site; safe to delete
