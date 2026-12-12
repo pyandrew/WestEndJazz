@@ -139,7 +139,7 @@
     banner() {
       const b = data.banner || {}; let photo = b.image || '';
       openForm('Change Banner Photo',
-        field('file', 'Photo from your computer', '<input name="file" type="file" accept="image/*">', '', 'A wide photo works best, at least 1600 pixels across.')
+        field('file', 'Photo from your computer', `<input name="file" type="file" accept="image/*"${photo ? '' : ' required'}>`, '', 'A wide photo works best, at least 1600 pixels across.')
         + field('focus', 'Part to keep in view', `<select name="focus">${opts({ left: 'Left side', middle: 'Middle', right: 'Right side' }, b.focus || 'middle')}</select>`, 'w3', 'The edges are trimmed to fit different screens.')
         + '<div class="f" id="photo"></div>' + field('alt', 'What the photo shows', input('alt', b.alt), '', 'Read aloud to visitors who can’t see it. For example: A singer on stage with a big band.'),
         v => {
@@ -155,7 +155,7 @@
       let photo = e.image || '';
       const prices = (e.prices || []).map(p => `${p.label}: ${p.price}`).join('\n');
       openForm(isNew ? 'Add a Show' : 'Edit Show',
-        field('title', 'Name of the show', input('title', e.title)) + field('date', 'Date', input('date', e.date, 'date'), 'w3') + field('status', 'Tickets', `<select name="status">${opts(WEJ.STATUS, e.status)}</select>`, 'w3')
+        field('title', 'Name of the show', input('title', e.title, 'text', 'required')) + field('date', 'Date', input('date', e.date, 'date', 'required'), 'w3') + field('status', 'Tickets', `<select name="status">${opts(WEJ.STATUS, e.status)}</select>`, 'w3')
         + field('doors', 'Doors open', input('doors', e.doors, 'time'), 'w2') + field('dinner', 'Dinner', input('dinner', e.dinner, 'time'), 'w2') + field('show', 'Show starts', input('show', e.show, 'time'), 'w2')
         + field('venue', 'Venue', input('venue', e.venue, 'text', 'list="venues"') + `<datalist id="venues">${[...places().keys()].map(p => `<option value="${esc(p)}">`).join('')}</datalist>`, '', 'Pick a venue you’ve used before and the address and parking fill in for you.')
         + field('address', 'Venue address', input('address', e.address), '', 'Used for the Get Directions button.') + field('parking', 'Parking', input('parking', e.parking), '', 'For example: Free on-site parking.')
@@ -201,8 +201,8 @@
     videos(v, isNew) {
       const cats = [...new Set(data.videos.map(x => x.category).filter(Boolean))];
       openForm(isNew ? 'Add a Video' : 'Edit Video',
-        field('url', 'YouTube link', input('url', v.id ? `https://youtu.be/${v.id}${v.start ? '?t=' + v.start : ''}` : '', 'text', 'placeholder="https://youtu.be/…"'), '', 'On YouTube, click Share, then Copy, and paste it here.') + '<div class="f prev" id="pv"></div>'
-        + field('title', 'Title', input('title', v.title)) + field('category', 'Kind of video', input('category', v.category, 'text', 'list="cats"') + `<datalist id="cats">${cats.map(c => `<option value="${esc(c)}">`).join('')}</datalist>`, '', 'Pick one from the list or type a new one.')
+        field('url', 'YouTube link', input('url', v.id ? `https://youtu.be/${v.id}${v.start ? '?t=' + v.start : ''}` : '', 'text', 'required placeholder="https://youtu.be/…"'), '', 'On YouTube, click Share, then Copy, and paste it here.') + '<div class="f prev" id="pv"></div>'
+        + field('title', 'Title', input('title', v.title, 'text', 'required')) + field('category', 'Kind of video', input('category', v.category, 'text', 'list="cats"') + `<datalist id="cats">${cats.map(c => `<option value="${esc(c)}">`).join('')}</datalist>`, '', 'Pick one from the list or type a new one.')
         + `<label class="f"><input type="checkbox" name="main"${v.id && v.id === data.featuredVideo ? ' checked' : ''}>Make this the main video on the website</label>`,
         f => {
           const y = WEJ.youtube(f.url), bad = {};
@@ -221,9 +221,9 @@
     },
     broadcasts(b, isNew) {
       openForm(isNew ? 'Add a Broadcast' : 'Edit Broadcast',
-        field('kind', 'Where', `<select name="kind">${opts({ radio: 'Radio', tv: 'TV' }, b.kind)}</select>`, 'w3') + field('station', 'Station', input('station', b.station), 'w3')
+        field('kind', 'Where', `<select name="kind">${opts({ radio: 'Radio', tv: 'TV' }, b.kind)}</select>`, 'w3') + field('station', 'Station', input('station', b.station, 'text', 'required'), 'w3')
         + field('title', 'Program name', input('title', b.title)) + field('repeat', 'How often', `<select name="repeat">${opts({ weekly: 'Every week', once: 'One date only' }, b.repeat)}</select>`, 'w2')
-        + `<fieldset class="f" data-f="days"><legend>Days</legend>${WEJ.DAYS.map(d => `<label><input type="checkbox" name="days" value="${d}"${WEJ.airdays(b).includes(d) ? ' checked' : ''}>${d}</label>`).join('')}<small>Tick every day it airs. Leave them all empty if it isn’t confirmed yet.</small></fieldset>` + field('date', 'Date', input('date', b.date, 'date'), 'w2')
+        + `<fieldset class="f" data-f="days"><legend>Days</legend>${WEJ.DAYS.map(d => `<label><input type="checkbox" name="days" value="${d}"${WEJ.airdays(b).includes(d) ? ' checked' : ''}>${d}</label>`).join('')}<small>Tick every day it airs. Leave them all empty if it isn’t confirmed yet.</small></fieldset>` + field('date', 'Date', input('date', b.date, 'date', 'required'), 'w2')
         + field('time', 'Time', input('time', b.time, 'time'), 'w2') + field('area', 'Area or channel', input('area', b.area)) + field('note', 'Note', input('note', b.note), '', 'For example: This month, our tribute to Peggy Lee.') + field('link', 'Station link', input('link', b.link, 'url'), '', 'For TV, link to the station’s schedule page. For radio, link to where people can listen.'),
         v => {
           const bad = {};

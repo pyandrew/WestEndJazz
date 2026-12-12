@@ -32,3 +32,6 @@ textarea{min-height:104px;resize:vertical}
 .admin .btn:disabled{opacity:.4;cursor:default}
 .item.banner{grid-template-columns:220px minmax(0,1fr) auto}.item.banner img{width:220px}.head.second{margin-top:48px}#photo>span{display:block;font-weight:700;margin-bottom:6px}.crop{width:320px;max-width:100%;aspect-ratio:8/7;object-fit:cover}
 @media(max-width:640px){.item.banner{grid-template-columns:minmax(0,1fr)}}
+/* Required fields say so, and stay yellow until they're filled in. */
+.f:has(:required)>span::after{content:"Required";margin-left:10px;padding:1px 8px;background:var(--sun);font-size:14px;font-weight:700}
+:required:invalid{background:#fff6d6}
