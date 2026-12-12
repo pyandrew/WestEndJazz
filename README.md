@@ -14,6 +14,8 @@ Ask him for:
 
 - [ ] His 2027 show dates. The five 2027 shows on the site are samples.
 - [ ] His day and time on JAZZ.FM91
+- [ ] A few sentences for an About section: how West End Jazz started, who runs it, and what a night is like. The old site has no About wording to reuse. A photo of him would be nice too.
+- [ ] Whether people should reserve by phone, email or both. Each show has both buttons for now. Also confirm that editor@ic.ca is the right address.
 - [ ] His OK on the refreshed logo at the bottom of the page
 - [ ] His OK on the donation wording, and whether donors can get a tax receipt
 
@@ -26,6 +28,7 @@ Then:
 
 - [ ] Add the real shows and remove the samples (editor, Shows, **Remove All Samples**)
 - [ ] Fill in the radio time, and check the TV times against https://yourtv.tv/milton/schedule. They were last checked on December 12, 2026.
+- [ ] Add a short About section to the home page, using his words
 - [ ] Add a sponsor line under the TV or at the bottom of the page. If Cogeco has no set wording, use "West End Jazz is proudly sponsored by Cogeco".
 - [ ] Decide whether he still wants visitor counts. The old site used StatCounter, and the new one has no tracking.
 
@@ -38,6 +41,14 @@ Then:
 5. Remove the `noindex` line from `index.html` so search engines can find the site. Leave the one in `admin.html`.
 6. Move everything from `jazz/new` into `jazz`, replacing the old main page, and delete `jazz/new`. Leave the old pictures and other pages where they are, in case other sites link to them.
 7. Check https://xpand.net/jazz/ on a computer and a phone, and bookmark https://xpand.net/jazz/admin.html for him.
+
+## Phase 2, after launch
+
+- **Newsletter for upcoming shows.** Oliver is believed to have an email list he already sends to. Find out:
+  - how he sends it now, and roughly how many people are on it
+  - how people join and leave the list
+  - whether he'd like a sign-up on the website, and whether he wants to keep his current way of sending
+- **Maybe: a short "Good to Know" section** covering dietary needs, arrival time, dress and seating. Parked for now, because it could make the page too busy.
 
 ## Set up the admin panel
 
