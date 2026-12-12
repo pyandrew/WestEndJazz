@@ -114,7 +114,7 @@ window.SITE_DATA = {
       "dinner": "17:00",
       "show": "18:00",
       "title": "Season Finale Gala Night",
-      "description": "The big band finale to the 2026 season.",
+      "description": "",
       "performers": "",
       "menu": "Starter: arugula salad with poached grape tomatoes, shaved Parmesan, balsamic glaze and olive oil, or potato leek soup with Brie cheese cream\nMain: striploin roast with red wine jus, seared salmon with fennel slaw and citrus beurre blanc, or pasta primavera with cream sauce and fresh vegetables\nDessert: Oreo cheesecake with brandy caramel sauce, or fruit cup\nDinner rolls and butter, coffee and tea",
       "image": "images/gala.jpg",
@@ -150,7 +150,7 @@ window.SITE_DATA = {
       "dinner": "17:00",
       "show": "18:00",
       "title": "Tony Bennett Duets",
-      "description": "A tribute to Tony Bennett and his duet partners.",
+      "description": "",
       "performers": "",
       "menu": "",
       "image": "images/tony-bennett-duets.jpg",
@@ -308,12 +308,6 @@ window.SITE_DATA = {
       "start": 0
     },
     {
-      "id": "VxQX48Tih90",
-      "title": "Benny Goodman: After You’re Gone",
-      "category": "Instrumentalists",
-      "start": 0
-    },
-    {
       "id": "sHnCe3KLhZI",
       "title": "Hilario Durán’s quartet: Impromptu (Chopin)",
       "category": "Instrumentalists",
@@ -338,6 +332,12 @@ window.SITE_DATA = {
       "start": 0
     },
     {
+      "id": "VxQX48Tih90",
+      "title": "Benny Goodman: After You’re Gone",
+      "category": "Composers",
+      "start": 0
+    },
+    {
       "id": "q8L4Uv9Jlpk",
       "title": "Hoagy Carmichael: Stardust, George Koller Quintet",
       "category": "Composers",
@@ -346,49 +346,49 @@ window.SITE_DATA = {
     {
       "id": "BBnfI9G2OQ0",
       "title": "Champs-Élysées: C’est si bon",
-      "category": "Around the world",
+      "category": "Music genres",
       "start": 0
     },
     {
       "id": "9G0ycACKN-Q",
       "title": "Come to the Cabaret, part 1: Charleston",
-      "category": "Around the world",
+      "category": "Music genres",
       "start": 0
     },
     {
       "id": "alwKRA5plsA",
       "title": "New Orleans: It Don’t Mean a Thing",
-      "category": "Around the world",
+      "category": "Music genres",
       "start": 0
     },
     {
       "id": "6aGAeoOEBW0",
       "title": "Elvis goes jazz: Love Me Tender",
-      "category": "Around the world",
+      "category": "Music genres",
       "start": 0
     },
     {
       "id": "SKtnpm13Cnk",
       "title": "Brazil: No More Blues, a tribute to Jobim",
-      "category": "Around the world",
+      "category": "Music genres",
       "start": 0
     },
     {
       "id": "BWfM3ZXqHQc",
       "title": "Sicily: Michael Occhipinti and the Sicilian Jazz Project",
-      "category": "Around the world",
+      "category": "Music genres",
       "start": 0
     },
     {
       "id": "76qWjti3Fzg",
       "title": "Mexico: Esperanza viva",
-      "category": "Around the world",
+      "category": "Music genres",
       "start": 236
     },
     {
       "id": "j-H5bGqW17I",
       "title": "Italian Night with Dominic Mancuso, part 1",
-      "category": "Around the world",
+      "category": "Music genres",
       "start": 51
     },
     {

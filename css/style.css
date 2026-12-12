@@ -17,6 +17,7 @@ a{color:inherit;text-underline-offset:.18em}
 
 header{position:sticky;top:0;z-index:5;background:var(--white);display:flex;align-items:center;gap:28px;padding:12px max(4vw,16px)}
 .logo{font-size:27px;font-weight:850;font-stretch:75%;text-decoration:none;white-space:nowrap}.logo b{font-weight:inherit;color:var(--red)}
+.mark img{width:136px;height:auto}
 nav{display:flex;gap:4px;margin-left:auto}
 nav a{text-decoration:none;font-weight:600;padding:10px 12px;white-space:nowrap}nav a:hover{text-decoration:underline}
 .call{font-weight:750;white-space:nowrap;text-decoration:none;padding:10px 0}
@@ -31,7 +32,8 @@ nav a{text-decoration:none;font-weight:600;padding:10px 12px;white-space:nowrap}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);background:var(--red);color:#fff;min-height:min(700px,calc(100vh - 76px))}
 .hero>img{width:100%;height:100%;object-fit:cover;object-position:46% 40%}
 .pitch{padding:clamp(32px,4.5vw,72px) max(4vw,16px);display:flex;flex-direction:column;justify-content:center}
-.pitch>p{font-size:20px;margin:20px 0 30px;max-width:44ch}
+.pitch>p{font-size:20px;margin:20px 0 0;max-width:44ch}.pitch>.tagline{font-weight:750;margin:12px 0 28px}
+.hope{font-size:21px;margin-bottom:26px}
 #next{background:#fff;color:var(--ink);padding:22px 24px}
 #next h2{font-size:34px;margin:4px 0 8px}#next p{margin:0 0 6px}#next .btn{margin:12px 8px 0 0}
 
@@ -94,9 +96,9 @@ footer .logo b{color:inherit}footer a{padding:10px 0}#copy{margin-right:auto}
 @media(max-width:1050px){.show{grid-template-columns:110px minmax(0,1fr) auto}.show>img{display:none}.bare .info{grid-column:auto}}
 @media(max-width:860px){
   #wall figure,#wall figure:nth-child(n){grid-column:span 6!important}#wall figure:first-child,#wall figure.post{grid-column:span 12!important}#wall img{height:auto;aspect-ratio:4/3}
-  header{flex-wrap:wrap;gap:0 16px;padding-block:8px}.call{margin-left:auto}
+  header{flex-wrap:wrap;gap:0 16px;padding-block:8px 0}.mark img{width:112px}.call{margin-left:auto}
   nav{order:3;width:calc(100% + 24px);margin:0 -12px;justify-content:space-between;gap:0}nav a{font-size:15px;padding:12px}
-  html{scroll-padding-top:110px}
+  html{scroll-padding-top:118px}
   .hero{grid-template-columns:minmax(0,1fr)}.hero>img{order:-1;height:auto;aspect-ratio:16/10}
   .stage{grid-template-columns:minmax(0,1fr);gap:22px}#playlist{position:static;max-height:420px}
 }
