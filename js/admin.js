@@ -2,6 +2,8 @@
   const { esc, image, link, date, time } = WEJ;
   const $ = id => document.getElementById(id);
   let saved = WEJ.draft(), data = saved || WEJ.published(), dirty = !!saved, tab = 'events', timer;
+  // mode: 'manual' (no sign-in on this host), 'setup', 'login' or 'in'
+  let mode = '', ready = true;
   const uid = () => 'x' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
   const today = WEJ.today(), thisYear = +today.slice(0, 4);
   const TABS = { events: 'Shows', videos: 'Videos', photos: 'Photos', broadcasts: 'Radio and TV', contact: 'Contact details', publish: 'Publish' };
@@ -15,6 +17,40 @@
     if (undo) $('toast').querySelector('button').onclick = () => { undo(); $('toast').hidden = true; };
     timer = setTimeout(() => { $('toast').hidden = true; }, undo ? 12000 : 5000);
   }
+  // Talks to api.php. On a host without PHP there is no answer, and the editor saves a file instead.
+  async function api(action, body = {}) {
+    try {
+      const r = await fetch('api.php?action=' + action, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-WEJ': '1' }, body: JSON.stringify(body) });
+      return { ...(await r.json()), status: r.status };
+    } catch { return { ok: false, status: 0, error: 'The website didn’t answer. Please check your internet connection and try again.' }; }
+  }
+  const pass = (name, label, auto) => field(name, label, input(name, '', 'password', `autocomplete="${auto}"`));
+  const gates = {
+    setup: () => `<div class="head"><h2>Choose your password</h2></div>${ready ? `<form class="plain gate" data-gate="setup" novalidate>${field('code', 'Setup code', input('code', '', 'text', 'autocomplete="off"'), '', 'The code in the setup-code.php file on the web host.')}${pass('password', 'New password', 'new-password')}${pass('again', 'New password again', 'new-password')}<p class="f">Use at least 12 characters. Three or four words together work well.</p><div class="f"><button class="btn">Save password</button></div></form>`
+      : '<p>This website needs a setup code first. The README explains how to add one on the web host. Then reload this page.</p>'}`,
+    login: () => `<div class="head"><h2>Sign in</h2></div><form class="plain gate" data-gate="login" novalidate>${pass('password', 'Password', 'current-password')}<div class="f"><button class="btn">Sign in</button></div></form>${dirty ? '<p>Your unpublished changes are safe on this computer.</p>' : ''}`
+  };
+  async function publish(force) {
+    const main = document.querySelector('main'); main.inert = true; $('state').textContent = 'Publishing. Please keep this page open.';
+    let r = { ok: true };
+    // Photos go up one at a time, then the rest of the website.
+    for (const item of [...data.events, ...data.photos]) {
+      if (!/^data:/.test(item.image || '')) continue;
+      r = await api('photo', { image: item.image });
+      if (!r.ok) break;
+      item.image = r.image;
+    }
+    if (r.ok) r = await api('publish', { data: { ...data, base: undefined }, base: data.base ?? WEJ.published().updated ?? '', force: !!force });
+    main.inert = false;
+    if (r.ok) { window.SITE_DATA = r.data; WEJ.discard(); data = WEJ.published(); dirty = false; draw(); return toast('Published. Your changes are on the website now.'); }
+    if (r.status === 401) mode = 'login';
+    draw();
+    if (r.status !== 409) return toast(r.error);
+    // Fetch their version, so throwing away these changes shows it.
+    try { window.SITE_DATA = WEJ.fromFile(await (await fetch('data/site-data.js?' + Date.now())).text()); } catch { /* keep what we have */ }
+    openForm('The website has changed', '<p class="f">Someone published from another computer after you started. If you publish now, your version replaces theirs. To keep theirs, cancel, then choose Throw away my changes.</p>', () => { publish(true); }, 'Publish my version');
+  }
+
   // Makes a change, saves it in this browser, and offers Undo.
   function commit(msg, change) {
     const before = WEJ.clone(data), was = dirty;
@@ -50,22 +86,27 @@
         <div class="f"><button class="btn">Save contact details</button></div></form>`;
     },
     publish: () => `<div class="head"><h2>Publish</h2></div>${dirty ? '' : '<p>You have no unpublished changes.</p>'}
+      ${mode === 'in' ? `<ol class="steps"><li>Look over your changes. Only you can see them.<br><a class="btn line" href="index.html">See the website</a></li>
+      <li>Put them on the website for everyone.<br><button class="btn" data-do="publish"${dirty ? '' : ' disabled'}>Publish now</button></li></ol>` : `
       <ol class="steps"><li>Look over your changes. Only you can see them.<br><a class="btn line" href="index.html">See the website</a></li>
       <li>Save the website file to your computer.<br><button class="btn" data-do="download">Save site-data.js</button></li>
-      <li>Upload that file into the website’s <b>data</b> folder, replacing the old one. Use the same program you use to update the site today.</li></ol>
+      <li>Upload that file into the website’s <b>data</b> folder, replacing the old one. Use the same program you use to update the site today.</li></ol>`}
       <h3 class="y">Other tools</h3><p>Continue from a file saved on another computer, or throw away changes you haven’t published.</p>
-      <p class="chips"><label class="btn line">Open a saved file<input type="file" id="open" accept=".js" hidden></label><button class="btn line" data-do="discard"${dirty ? '' : ' disabled'} style="min-height:50px">Throw away my changes</button></p>`
+      <p class="chips"><label class="btn line">Open a saved file<input type="file" id="open" accept=".js,.php" hidden></label><button class="btn line" data-do="discard"${dirty ? '' : ' disabled'} style="min-height:50px">Throw away my changes</button></p>
+      ${mode === 'in' ? `<h3 class="y">Your account</h3><p class="chips"><button class="btn line" data-do="password">Change password</button><button class="btn line" data-do="logout">Sign out</button></p>` : ''}`
   };
 
   function draw() {
+    if (gates[mode]) { $('state').innerHTML = $('tabs').innerHTML = ''; $('state').hidden = true; $('panel').innerHTML = gates[mode](); return; }
+    $('state').hidden = false;
     $('state').className = dirty ? 'dirty' : '';
-    $('state').innerHTML = dirty ? '<b>Your changes are saved on this computer, but not on the website yet.</b> <button class="btn" data-go="publish">Publish</button>' : 'Everything here matches the website.';
+    $('state').innerHTML = dirty ? '<b>Your changes are saved on this computer, but not on the website yet.</b> <button class="btn" data-go="publish">Publish</button>' : mode === 'manual' ? 'Everything here matches the website. One-click publishing isn’t set up at this address, so you can practise safely.' : 'Everything here matches the website.';
     $('tabs').innerHTML = Object.entries(TABS).map(([k, t]) => `<button type="button" data-go="${k}" aria-pressed="${k === tab}">${t}</button>`).join('');
     $('panel').innerHTML = lists[tab]();
   }
 
-  function openForm(title, body, onSave) {
-    $('form').innerHTML = `<h2>${title}</h2>${body}<div class="foot"><button class="btn" type="submit">Save</button><button class="btn line" type="button" data-close>Cancel</button></div>`;
+  function openForm(title, body, onSave, label = 'Save') {
+    $('form').innerHTML = `<h2>${title}</h2>${body}<div class="foot"><button class="btn" type="submit">${label}</button><button class="btn line" type="button" data-close>Cancel</button></div>`;
     $('form').onsubmit = async e => {
       e.preventDefault();
       $('form').querySelectorAll('.err').forEach(x => x.remove()); $('form').querySelectorAll('.bad').forEach(x => x.classList.remove('bad'));
@@ -201,10 +242,30 @@
         const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([WEJ.toFile(data)], { type: 'text/javascript' })); a.download = 'site-data.js'; a.click();
         setTimeout(() => URL.revokeObjectURL(a.href), 5000); toast('Saved to your Downloads folder. Now upload it to the website.');
       },
+      publish: () => publish(),
+      async logout() { const r = await api('logout'); if (!r.ok && r.status !== 401) return toast(r.error); mode = 'login'; draw(); },
+      password: () => openForm('Change password', pass('old', 'Current password', 'current-password') + pass('password', 'New password', 'new-password') + pass('again', 'New password again', 'new-password') + '<p class="f">Use at least 12 characters. This signs out every other computer.</p>', async v => {
+        if (v.password !== v.again) return { again: 'The two new passwords don’t match.' };
+        const r = await api('password', { old: v.old, password: v.password });
+        if (r.status === 401) { mode = 'login'; draw(); }
+        else if (!r.ok) return { [r.status === 400 ? 'password' : 'old']: r.error };
+        toast(r.ok ? 'Password changed.' : r.error);
+      }),
       discard() { const before = data; WEJ.discard(); data = WEJ.published(); dirty = false; draw(); toast('Your changes were thrown away.', () => { data = before; WEJ.save(data); dirty = true; draw(); }); }
     })[b.dataset.do]();
   });
-  document.addEventListener('submit', e => {
+  document.addEventListener('submit', async e => {
+    const gate = e.target.dataset.gate;
+    if (gate) {
+      e.preventDefault();
+      const v = Object.fromEntries(new FormData(e.target)), b = e.target.querySelector('button');
+      if (gate === 'setup' && v.password !== v.again) return toast('The two passwords don’t match.');
+      b.disabled = true;
+      const r = await api(gate, { code: v.code, password: v.password });
+      b.disabled = false;
+      if (!r.ok) return toast(r.error);
+      $('toast').hidden = true; mode = 'in'; return draw();
+    }
     if (e.target.id !== 'contact') return;
     e.preventDefault();
     const v = Object.fromEntries(new FormData(e.target));
@@ -216,5 +277,10 @@
     if (e.target.id !== 'open' || !e.target.files[0]) return;
     try { const d = WEJ.fromFile(await e.target.files[0].text()); commit('File opened.', () => { data = d; }); } catch { toast('That isn’t a West End Jazz website file.'); }
   });
-  draw();
+  $('panel').innerHTML = '<p>Opening the editor…</p>';
+  api('status').then(r => {
+    mode = r.ok ? (r.in ? 'in' : r.setup ? 'setup' : 'login') : r.status && r.error ? 'blocked' : 'manual';
+    ready = r.ready;
+    if (mode === 'blocked') $('panel').innerHTML = `<p>${esc(r.error)}</p>`; else draw();
+  });
 }

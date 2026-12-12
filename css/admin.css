@@ -28,3 +28,5 @@ textarea{min-height:104px;resize:vertical}
 #toast button{background:none;border:0;color:var(--sun);font:750 18px var(--f);text-decoration:underline;cursor:pointer;min-height:44px}
 @media(max-width:640px){.admin header{gap:10px}.admin .logo{flex:none;font-size:23px}.admin header .btn{padding:8px 12px;font-size:16px;white-space:nowrap}}
 @media(max-width:640px){.item{grid-template-columns:80px minmax(0,1fr)}.item img,.item i{width:80px}.acts{grid-column:1/-1;justify-content:flex-start}.f.w3,.f.w2{grid-column:span 6}form#form{padding:20px 18px 0}.foot{margin-inline:-18px;padding-inline:18px}}
+.gate{max-width:520px}.gate+p{margin-top:24px}
+.admin .btn:disabled{opacity:.4;cursor:default}

@@ -51,14 +51,15 @@ const WEJ = (() => {
     try {
       const d = JSON.parse(localStorage.getItem(KEY));
       if (!d) return null;
-      // Once the saved file has been uploaded, the draft has done its job.
-      if ((published().updated || '') >= (d.updated || '')) { localStorage.removeItem(KEY); return null; }
+      // Once this exact version is on the website, the draft has done its job.
+      if (published().updated === d.updated) { localStorage.removeItem(KEY); return null; }
       return tidy(d);
     } catch { return null; }
   }
-  const save = d => { d.updated = new Date().toISOString(); localStorage.setItem(KEY, JSON.stringify(d)); };
+  // "base" remembers which published version the changes started from.
+  const save = d => { if (d.base === undefined) d.base = published().updated || ''; d.updated = new Date().toISOString(); localStorage.setItem(KEY, JSON.stringify(d)); };
   const discard = () => localStorage.removeItem(KEY);
-  const toFile = d => 'window.SITE_DATA = ' + JSON.stringify(d, null, 2) + ';\n';
+  const toFile = d => 'window.SITE_DATA = ' + JSON.stringify({ ...d, base: undefined }, null, 2) + ';\n';
   function fromFile(text) {
     const d = JSON.parse(text.slice(text.indexOf('{'), text.lastIndexOf('}') + 1)); // parsed as data, never run
     if (!Array.isArray(d.events) || !Array.isArray(d.videos)) throw new Error('Not a West End Jazz file');

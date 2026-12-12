@@ -1,6 +1,6 @@
 # West End Jazz website (preview)
 
-A plain HTML, CSS and JavaScript site. There is no build step, no database and no GitHub Actions, so it runs on any web host, including the current one at xpand.net.
+A plain HTML, CSS and JavaScript site. There is no build step, no database and no GitHub Actions, so it runs on any web host. The optional sign-in and one-click publishing need PHP, which has not been confirmed for the current host at xpand.net.
 
 ## See it on this computer
 
@@ -12,11 +12,28 @@ Then open http://localhost:8090 for the site and http://localhost:8090/admin.htm
 
 ## Updating the site
 
-1. Open `admin.html`. Add or change shows, videos, photos, radio and TV times, or contact details.
-2. Changes are kept in that browser only. Choose **See the website** to check them.
-3. Choose **Publish**, save `site-data.js`, and upload it into the site's `data` folder, replacing the old file.
+1. Open `admin.html` (bookmark it; the public pages don't link to it) and sign in.
+2. Add or change shows, videos, photos, radio and TV times, or contact details. Changes stay in that browser until published.
+3. Choose **See the website** to check them, then **Publish now**.
 
-The editor cannot change the live site by itself. Only someone with the web host's upload password can do that.
+The last 30 versions are kept in `private/` on the web host as `backup-….php`. To go back, download one and use Publish, **Open a saved file**.
+
+On a host without PHP, the editor has no sign-in. Publish then saves a `site-data.js` file to upload into the `data` folder by hand, and only someone with the host's upload password can change the site.
+
+## Set up the admin panel
+
+**Not tested on PHP yet.** The editor screens were tested against a stand-in server; `api.php` itself has never been run. Test it before relying on it.
+
+The web host needs PHP 7.3 or newer and https.
+
+1. Save a copy of the old site, then upload all the files here, including the `private` folder.
+2. Copy `private/setup-code.example.php` to `private/setup-code.php`, put your own code in it, and upload it. Never add it to GitHub.
+3. Make sure the website can save files in `data`, `images` and `private`. Most hosts allow this already.
+4. Open `admin.html`, enter the setup code and choose a password.
+
+When updating the site's files later, don't overwrite `data/site-data.js` on the host: it holds everything published there.
+
+Forgot the password? Delete `private/password.php` on the host and repeat step 4.
 
 ## Before going live
 
@@ -32,5 +49,6 @@ The editor cannot change the live site by itself. Only someone with the web host
 - `index.html`, `js/site.js`, `css/style.css`: the public site
 - `admin.html`, `js/admin.js`, `css/admin.css`: the editor
 - `js/common.js`: shared by both
+- `api.php`, `private/`: sign-in, publishing, password and backups
 - `images/`: stills from West End Jazz's own YouTube videos, and the gala picture from the old site, plus the new logo (footer) and tab icon
 - `logo-ideas/`: three new logo sketches to compare. Not linked from the site; safe to delete

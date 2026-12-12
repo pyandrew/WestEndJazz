@@ -1,0 +1,5 @@
+# Passwords, codes and backups stay on the web host.
+private/*
+!private/.htaccess
+!private/setup-code.example.php
+images/photo-*.jpg
