@@ -42,7 +42,8 @@ Forgot the password? Delete `private/password.php` on the host and repeat step 4
 - Replace or remove the sample 2027 shows (editor, Shows, Remove All Samples).
 - Fill in the radio day and time. TV times came from https://yourtv.tv/milton/schedule on December 12, 2026.
 - Venue name, address and free parking came from https://www.oakvilleconference.com on December 12, 2026.
-- Ask Cogeco for permission to show the YourTV and Cogeco logos (`images/yourtv.svg`, `images/cogeco.svg`, from yourtv.tv).
+- Send Cogeco the preview link. They sponsor West End Jazz and air it on YourTV. Ask for permission to show the YourTV and Cogeco logos (`images/yourtv.svg`, `images/cogeco.svg`, from yourtv.tv), and how they like to be credited.
+- Add a sponsor line under the TV or at the bottom of the page, using Cogeco's wording if they have any. Otherwise: "West End Jazz is proudly sponsored by Cogeco".
 - Remove the `noindex` line from `index.html` so search engines can find the site.
 - The old site's StatCounter visitor tracking has not been carried over.
 
