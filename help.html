@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Add a Show: West End Jazz Editor</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="images/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..900&display=swap">
+<link rel="stylesheet" href="css/style.css?v=12">
+<style>
+body{font-size:20px}
+.top{display:flex;align-items:center;gap:16px;padding:14px max(4vw,16px);border-bottom:2px solid var(--ink)}
+.top .logo{font:850 30px/1 var(--f);font-stretch:75%;text-decoration:none}.top .logo b{color:var(--red)}.top .btn{margin-left:auto}
+main{max-width:900px;margin:auto;padding:40px max(4vw,16px) 100px}
+h1{font-size:clamp(44px,6vw,72px);margin-bottom:16px}.lead{font-size:23px}
+h2{font-size:clamp(34px,4vw,48px);margin:64px 0 18px;padding-top:24px;border-top:2px solid var(--ink)}
+video{width:100%;display:block;background:var(--ink);margin:24px 0 8px}
+.box{background:#fff6d6;border-left:6px solid var(--sun);padding:18px 22px;margin:24px 0}.box p:last-child{margin:0}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps>li{counter-increment:s;margin:0 0 54px;break-inside:avoid}
+ol.steps>li>h3{display:flex;gap:16px;align-items:baseline;font-size:32px;margin-bottom:12px}
+ol.steps>li>h3::before{content:counter(s);flex:none;display:grid;place-items:center;width:48px;height:48px;background:var(--red);color:#fff;font-size:30px}
+.steps img,.tip img{border:2px solid var(--ink);margin-top:14px}
+.steps p,.tip p{margin-bottom:10px}
+.tip{margin:0 0 54px;break-inside:avoid}.tip h3{font-size:32px;margin-bottom:12px}
+dl dt{font-weight:800;font-size:22px;margin-top:26px}dl dd{margin:6px 0 0}
+.k{display:inline-block;border:2px solid var(--ink);padding:0 8px;font-weight:700;font-size:.9em;white-space:nowrap}
+.k.solid{background:var(--ink);color:#fff}
+.toc{columns:2;padding-left:1.2em}.toc a{font-weight:700}
+@media(max-width:640px){.top .logo{font-size:22px}.toc{columns:1}}
+@media print{.top .btn,.watch,video,.noprint{display:none!important}body{font-size:13pt}main{padding:0;max-width:none}h2{border:0;margin:18pt 0 10pt;padding:0}h2:not(:first-of-type){break-before:page}ol.steps>li,.tip{margin-bottom:22pt}ol.steps>li>h3,.tip h3{font-size:19pt}ol.steps>li>h3::before{width:30pt;height:30pt;font-size:18pt}.steps img,.tip img{max-height:2.45in;width:auto;margin:8pt 0 0}.box{margin:14pt 0}.box{break-inside:avoid}a{text-decoration:none}@page{margin:16mm}}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="admin.html">West End <b>Jazz</b> Editor</a><a class="btn line" href="admin.html"><span class="long">Back to the </span>Editor</a></header>
+<main>
+<h1>How to Add a Show</h1>
+<p class="lead">Adding a show takes a couple of minutes. You only need a name and a date; everything else is optional.</p>
+<p class="noprint"><a href="help/how-to-add-a-show.pdf">Download a copy to print (PDF)</a></p>
+
+<div class="watch">
+<h2 style="border:0;margin-top:24px;padding:0">Watch It First</h2>
+<p>This video shows every step from start to finish, in under two minutes.</p>
+<video controls preload="metadata" poster="help/video-poster.jpg" src="help/how-to-add-a-show.mp4"></video>
+<p class="noprint"><small>The video has no sound. The captions at the bottom say what to do.</small></p>
+</div>
+
+<div class="box">
+<p><b>Practise as much as you like.</b> Nothing you do reaches the website until you click <span class="k solid">Publish Now</span>. And if something goes wrong, there’s an <b>Undo</b> button.</p>
+</div>
+
+<h2>Step by Step</h2>
+<ol class="steps">
+<li><h3>Sign In</h3>
+<p>Open the editor and type your password, then click <span class="k solid">Sign in</span>.</p>
+<img src="help/01-sign-in.jpg" width="1400" height="875" alt="The Sign in page, with the password box and the Sign in button" loading="lazy"></li>
+
+<li><h3>Click Add a Show</h3>
+<p>The editor opens on the <b>Shows</b> tab. Click the black <span class="k solid">Add a Show</span> button on the right.</p>
+<img src="help/02-add-a-show.jpg" width="1400" height="875" alt="The Shows tab, with the Add a Show button circled" loading="lazy"></li>
+
+<li><h3>Type the Name and the Date</h3>
+<p>The two <b>yellow boxes</b> marked <b>Required</b> are the only ones you must fill in. They turn white once they’re done.</p>
+<p>For the date, click the little calendar on the right of the box and pick the day. Or click in the box and type the day, month and year, like <b>21/03/2027</b>.</p>
+<img src="help/03-empty-form.jpg" width="1400" height="875" alt="The Add a Show form, with the yellow name and date boxes circled" loading="lazy"></li>
+
+<li><h3>Choose the Tickets Setting</h3>
+<p>Next to the date, <b>Tickets</b> says whether people can book yet:</p>
+<ul>
+<li><b>Tickets Coming Soon</b>: the show is announced, but not booking yet.</li>
+<li><b>Tickets on Sale</b>: people can book now.</li>
+<li><b>Sold Out</b> or <b>Cancelled</b>: says so on the website.</li>
+<li><b>Hidden from the website</b>: keeps the show in the editor without showing it to anyone.</li>
+</ul>
+<img src="help/04-name-date-tickets.jpg" width="1400" height="875" alt="The form with the name, date and Tickets filled in" loading="lazy"></li>
+
+<li><h3>Check the Times and Venue</h3>
+<p>The times, venue, address and parking are <b>already filled in</b> with the usual ones. Change them only if this show is different.</p>
+<p>For another venue, click in <b>Venue</b> to pick one you’ve used before. Its address and parking fill in by themselves.</p>
+<img src="help/05-filled-in.jpg" width="1400" height="875" alt="The times, venue, address and parking boxes, already filled in" loading="lazy"></li>
+
+<li><h3>Add the Details (Optional)</h3>
+<p>Scroll down inside the form to add:</p>
+<ul>
+<li><b>About the show</b>: a sentence or two for visitors.</li>
+<li><b>Ticket link</b>: paste your JotForm link here. If you leave it empty, visitors see <b>Call to Reserve</b> and <b>Email to Reserve</b> buttons instead.</li>
+<li><b>Prices</b>: one per line, like <b>Dinner and show: $80</b>.</li>
+<li><b>Dinner menu</b>, if you have it.</li>
+</ul>
+<img src="help/06-about-and-prices.jpg" width="1400" height="875" alt="The About the show, Ticket link and Prices boxes" loading="lazy"></li>
+
+<li><h3>Add a Photo (Optional)</h3>
+<p>At the bottom, click <span class="k">Choose File</span> and pick a photo from your computer. A small preview appears underneath.</p>
+<img src="help/07-photo.jpg" width="1400" height="875" alt="The Photo box with a photo chosen and its preview below" loading="lazy"></li>
+
+<li><h3>Click Save</h3>
+<p>The <span class="k solid">Save</span> button is always at the bottom of the form. If a yellow box is still empty, the form tells you which one, in red.</p>
+<img src="help/08-save.jpg" width="1400" height="875" alt="The Save button at the bottom of the form, circled" loading="lazy"></li>
+
+<li><h3>Your Show Is in the List</h3>
+<p>The new show appears in the list, in date order. The <b>yellow bar</b> at the top means your changes are saved on this computer, <b>but not on the website yet</b>.</p>
+<img src="help/09-saved.jpg" width="1400" height="875" alt="The Shows list with the yellow bar saying the changes aren’t on the website yet" loading="lazy"></li>
+
+<li><h3>Check How It Looks</h3>
+<p>Click <span class="k">See the Website</span> at the top right. You’ll see the website with your new show, but <b>only you can see it</b> for now. If the show is in another year, click that year above the list of shows.</p>
+<img src="help/10-website.jpg" width="1400" height="875" alt="The website’s list of shows, with the new show circled" loading="lazy"></li>
+
+<li><h3>Publish It</h3>
+<p>Go back to the editor and click <span class="k solid">Publish</span> in the yellow bar. Then click <span class="k solid">Publish Now</span>.</p>
+<img src="help/11-publish.jpg" width="1400" height="875" alt="The Publish tab, with the Publish Now button circled" loading="lazy">
+<p style="margin-top:18px">A message at the bottom says <b>Published</b>. Everyone can now see the show on the website.</p>
+<img src="help/12-published.jpg" width="1400" height="875" alt="The message saying Published. Your changes are on the website now" loading="lazy"></li>
+</ol>
+
+<h2>Handy Tips</h2>
+<div class="tip"><h3>Copy an Old Show</h3>
+<p>For a show like one you’ve done before, click <span class="k">Copy to New Date</span> next to it. Everything is filled in except the date, so just pick the new date and click <span class="k solid">Save</span>.</p>
+<img src="help/13-copy.jpg" width="1400" height="875" alt="The Copy to New Date button next to a show in the list, circled" loading="lazy"></div>
+
+<div class="tip"><h3>Change a Show</h3>
+<p>Click <span class="k">Edit</span> next to the show, make your changes, then click <span class="k solid">Save</span>. Remember to publish afterwards.</p></div>
+
+<div class="tip"><h3>Made a Mistake? Click Undo</h3>
+<p>After every change, a black message appears at the bottom of the screen with an <b>Undo</b> button. It stays for a few seconds.</p>
+<img src="help/15-undo.jpg" width="1400" height="875" alt="A message at the bottom saying a show was deleted, with the Undo button circled" loading="lazy"></div>
+
+<div class="tip"><h3>Start Over</h3>
+<p>To throw away everything you haven’t published, go to the <b>Publish</b> tab and click <span class="k">Throw Away My Changes</span>.</p></div>
+
+<h2>Common Questions</h2>
+<dl>
+<dt>I added a show but I don’t see it on the website.</dt>
+<dd>Check that you clicked <b>Publish Now</b>. If you did, look at the year buttons above the list of shows: the show may be under another year.</dd>
+<dt>Why does the editor look different from these pictures?</dt>
+<dd>On the practice website there’s no password, and the Publish tab shows other steps. That’s normal. Nothing you do there changes the real website.</dd>
+<dt>Can I close the page halfway through?</dt>
+<dd>Yes. Saved changes stay on this computer until you publish them or throw them away. A show you were typing but hadn’t saved is lost, so click <b>Save</b> first.</dd>
+<dt>What about the shows marked Sample?</dt>
+<dd>They’re made-up examples. Click <b>Edit</b> on one to turn it into a real show, or <b>Remove All Samples</b> to delete them all.</dd>
+</dl>
+</main>
+</body>
+</html>

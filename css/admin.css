@@ -35,3 +35,5 @@ textarea{min-height:104px;resize:vertical}
 /* Required fields say so, and stay yellow until they're filled in. */
 .f:has(:required)>span::after{content:"Required";margin-left:10px;padding:1px 8px;background:var(--sun);font-size:14px;font-weight:700}
 :required:invalid{background:#fff6d6}
+.admin header .btn+.btn{margin-left:0}
+@media(max-width:640px){.admin header{flex-wrap:nowrap}.admin header .logo{font-size:20px}.admin header .btn{padding:8px 10px}}

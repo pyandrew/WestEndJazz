@@ -66,6 +66,7 @@
     events() {
       const next = thisYear + 1, years = [...new Set([String(next), ...data.events.map(e => (e.date || '').slice(0, 4))])].filter(Boolean).sort().reverse();
       return `<div class="head"><h2>Shows</h2><button class="btn" data-do="add">Add a Show</button></div>
+        <p class="help">New to this? See <a href="help.html">How to Add a Show</a>, with pictures and a short video.</p>
         ${data.events.some(e => e.sample) ? '<p>Shows marked “Sample” are examples. Edit one to make it real, or <button class="btn line" data-do="samples">Remove All Samples</button></p>' : ''}
         ${years.map(y => `<h3 class="y">${y}</h3>` + (data.events.filter(e => (e.date || '').startsWith(y)).sort((a, b) => a.date.localeCompare(b.date)).map(e => `<div class="item">${image(e.image) ? `<img src="${esc(image(e.image))}" alt="">` : '<i></i>'}
           <div><b>${esc(e.title)}</b>${esc(date(e.date))}${e.venue ? `<br>${esc(e.venue)}` : ''}<br>${esc(e.date < today ? 'Past show' : WEJ.STATUS[e.status] || '')}${e.sample ? '<br><span class="tag">Sample</span>' : ''}</div>
